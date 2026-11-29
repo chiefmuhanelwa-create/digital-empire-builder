@@ -27,6 +27,12 @@
     // Fish, Tank video). Needs its own route entry or it 522s, same as every
     // other path-specific page on this zone.
     { "pattern": "contentpreneur.africa/rented*", "zone_name": "contentpreneur.africa" },
+    // 2026-11-28 — R18 Paid Properly funnel. Founder: "use contentpreneur domain since
+    // that is the end goal, not chkplt". Covers the page and /paid-properly/course-preview.jpg.
+    // /checkout*, /learn*, /dashboard*, /login*, /_serverFn/* and /api/* are already routed
+    // below, and checkout builds its return URL from the request host, so the buyer
+    // never leaves this domain.
+    { "pattern": "contentpreneur.africa/paid-properly*", "zone_name": "contentpreneur.africa" },
     // Phase 3, 2026-08-18 — THE MEMBER WORKSPACE MOVES HERE. Founder ruling:
     // the Foundation Kit workspace lives under contentpreneur.africa, not
     // chkplt.com. Before this, /foundation sold on this domain but

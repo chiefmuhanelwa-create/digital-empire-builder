@@ -19,6 +19,7 @@ import { initializeCheckout, initializeStripeCheckout } from "@/lib/checkout.fun
 import { formatPrice, USD_DISPLAY } from "@/lib/gardens";
 import { useAuth } from "@/lib/auth-context";
 import { useCountry, shouldUseStripe } from "@/lib/currency";
+import { useCanonicalDomain } from "@/lib/canonical-domain";
 
 const MAIN = "paid-properly";
 
@@ -63,6 +64,7 @@ function PaidProperlyCheckout() {
   const { user } = useAuth();
   const country = useCountry();
   const stripe = shouldUseStripe(country);
+  useCanonicalDomain();
   const initFn = useServerFn(initializeCheckout);
   const initStripeFn = useServerFn(initializeStripeCheckout);
 

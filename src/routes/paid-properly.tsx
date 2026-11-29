@@ -13,6 +13,7 @@
 
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+import { useCanonicalDomain } from "@/lib/canonical-domain";
 import { supabase } from "@/integrations/supabase/client";
 import { formatPrice } from "@/lib/gardens";
 import { useCountry } from "@/lib/currency";
@@ -88,6 +89,7 @@ const STAGES = [
 
 function PaidProperly() {
   const country = useCountry();
+  useCanonicalDomain();
   const { data: product } = useQuery({
     queryKey: ["product", SLUG],
     queryFn: async () => {
