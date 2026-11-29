@@ -162,6 +162,7 @@ exports `scheduled()` to route the two cron triggers above to `fx-sync.ts` /
 | `/rate-card`, `/media-kit`, `/sars-calculator`, `/hook-generator`, `/offer-builder`, `/niche-clarity`, `/align-accelerate-excel`, `/positioning`, `/rented`, `/provisional-tax` (alias `/tax`), `/tax-guide`, `/creator-bundle` | | Standalone free lead-magnet tools, each with its own `*.functions.ts`. `/positioning` was orphaned until 2026-08-25 — live, with an engine and PDF, but linked from nothing; it is now in `src/lib/tools.ts`. `/rented` is still orphaned and needs a founder call on where it belongs. |
 | `/verify/$slug` | | **Public certificate verification.** No auth, `noindex`. Reads through `verifyCertificate` in `src/lib/certificates.functions.ts`, which returns only holder / level / issue date / revocation — never `evidence`. Revoked certificates resolve rather than 404. See `docs/CERTIFICATION-SPEC.md`. |
 | `/starterkit`, `/foundation`, `/accelerator` | | contentpreneur.africa flagship funnels (routed here per §3), own `ContentpreneurHeader`/`Footer` |
+| `/paid-properly` → `/checkout/paid-properly` | `paid-properly.tsx`, `checkout.paid-properly.tsx` | **R18 funnel (2026-11-28).** $47 course sales page + checkout with three order bumps (`influencers-code-ebook`, `sars-creator-income`, `first-brand-deal-script` — a bump that is not published is not shown). Layout mirrors the Mocha export `nochill-turn-content-into-cash` (Drive), with its banned/invented proof replaced. Success page upsell chain `PAID_PROPERLY_UPSELLS` = `paid-properly-1on1` ($50 → the $97 tier) → `paid-properly-group` ($297). Products + 9-module/13-lesson curriculum seeded DRAFT by `20261128120000_paid_properly_ladder.sql`; `video_url` empty until Cloudflare Stream. Hero still: `public/paid-properly/course-preview.jpg` |
 
 ### Authenticated (`_authenticated/` prefix — Supabase session required)
 
@@ -349,15 +350,20 @@ counterparts (RPCs: `enqueue_email`, `read_email_batch`, `delete_email`, `move_t
   Vercel domain) + `SiteFooter` — being same-origin lets the wrapper read
   `iframe.contentDocument.body.scrollHeight` via a `ResizeObserver` and auto-size the
   iframe, with zero lines of the tool's own file touched for sizing.
-- **`/price-it`** (added 2026-11-18): `public/price-it.html`, a standalone static page,
-  no route file, no backend, no lead capture. A freelancer price calculator for
-  photographers, videographers, editors, filmmakers and screening hosts, built from the
-  "Building Influence with Purpose" masterclass formula
-  `((Time × Rate) + Costs) × Skill × Client use`. All maths lives in one pure
-  `compute()` between `/*CALC-START*/` and `/*CALC-END*/` so it can be eval'd in node
-  and tested against the slide examples. Served extensionless (Workers assets
-  `html_handling=drop`). Saved settings + price list are per-browser `localStorage` only.
-
+- **`/price-it`** (added 2026-11-18, native route since the same day): `src/routes/price-it.tsx`,
+  a freelancer price calculator (photographers, videographers, editors, filmmakers, drone,
+  screenings) built from the "Building Influence with Purpose" masterclass formula
+  `((Time × Rate) + Costs) × Skill × Client use`, in the Tools Aurora design (same
+  sticky-rail / mobile-bar+drawer layout as `/rate-card`). Maths in
+  `src/lib/price-it-engine.ts` (`computePriceIt`, shared by page and server).
+  **Paid PDF (R50):** product slug `price-it-pdf` (`show_in_marketplace=false`, migration
+  `20261118120000_price_it_pdf_product.sql`). The page calls `initializeCheckout` with
+  `returnPath: "/price-it"` (allowlisted enum, so Paystack returns to the tool, not
+  `/checkout/success`); on return it polls `verifyCheckout`, then `getPriceItPdf`
+  (`src/lib/price-it.functions.ts`) re-checks the order is `paid` for that slug,
+  recomputes from the raw inputs and builds the PDF server-side with pdf-lib
+  (`src/lib/price-it-pdf.ts`). The paid reference is kept in `localStorage` so the buyer
+  can re-print after changing numbers. Inputs and price list are `localStorage` only.
 ---
 
 ## 7. Backend — Server Functions (`src/lib/*.functions.ts`)
@@ -576,6 +582,16 @@ for every server-only value in `.env.example`.
 ---
 
 ## 13. Known Gaps / Flagged Items (keep current — remove once resolved)
+
+### Open 2026-11-28 (Paid Properly build)
+- **Accelerator still charges R16,081.61 while displaying $499** — R17 half 2 (`DECISIONS.md`)
+  is still unapplied; confirmed by live query 2026-11-28.
+- **`influencers-code-ebook` live description says "R600K+/year"** — not in the ledger, banned
+  by CLAUDE.md. Used as a Paid Properly order bump; the checkout shows its title only, but the
+  product page still carries the claim.
+- **Paid Properly is not buyable yet:** all four R18 products are `draft`; lesson videos need
+  Cloudflare Stream (no Stream token in `.env`); the 1:1 booking link and group dates do not
+  exist; the refund wording needs founder sign-off; `ZAR_PER_USD` (16.31) was last set 2026-09-18.
 
 ### Verified against live systems 2026-08-25 — corrections to entries below
 

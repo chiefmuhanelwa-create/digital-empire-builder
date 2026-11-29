@@ -975,6 +975,9 @@ label {
 html:has(.funnel-paper) {
   background-color: #faf8f3;
 }
+html:has(.funnel.pp-light) {
+  background-color: #fafaf7;
+}
 
 .funnel.funnel-paper {
   background: #faf8f3;
@@ -1144,4 +1147,53 @@ html:has(.funnel-paper) {
     margin-bottom: 0.75rem;
     font-size: 1.05rem;
   }
+}
+
+/* ── PAID PROPERLY LIGHT SKIN (2026-11-28) ─────────────────────────────────
+   Founder: "make the theme white … make sure the white words are visible".
+   Same layout as the dark Mocha-style funnel, colours only. The gold gradient
+   (#fbbf24 on white ≈ 1.7:1) is unreadable on a light ground, so emphasis type
+   becomes a solid deep gold (#8a5a00 on #FAFAF7 ≈ 5.9:1). The gradient
+   machinery is unwound explicitly — background-clip:text with a transparent fill
+   would otherwise leave the words invisible. */
+.funnel.pp-light .grad-gold {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: #8a5a00;
+}
+.funnel.pp-light .card-glass {
+  background: #ffffff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid #e5e5e5;
+  box-shadow: 0 1px 3px rgba(28, 28, 28, 0.06);
+}
+.funnel.pp-light .glow-gold {
+  box-shadow: 0 6px 20px rgba(217, 119, 6, 0.25);
+}
+.funnel.pp-light .glow-gold:hover {
+  box-shadow: 0 10px 28px rgba(217, 119, 6, 0.32);
+}
+/* .funnel paints #000/#fff UNLAYERED, which beats every Tailwind utility — so
+   bg-[#FAFAF7] on the element alone would leave the page black. And any heading
+   without its own colour class reads var(--foreground), which .funnel sets to
+   white: white headings on a white page. Re-point the ground and the tokens. */
+.funnel.pp-light {
+  color-scheme: light;
+  background: #fafaf7;
+  color: #171717;
+  --foreground: #171717;
+  --text-body: #404040;
+  --muted-foreground: #525252;
+  --f-gold: #8a5a00;
+  --f-gold-deep: #8a5a00;
+}
+.funnel.pp-light input:-webkit-autofill,
+.funnel.pp-light input:-webkit-autofill:hover,
+.funnel.pp-light input:-webkit-autofill:focus,
+.funnel.pp-light input:-webkit-autofill:active {
+  -webkit-text-fill-color: #171717;
+  caret-color: #171717;
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+  box-shadow: 0 0 0 1000px #ffffff inset;
 }

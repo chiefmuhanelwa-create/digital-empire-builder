@@ -85,7 +85,13 @@ export const USD_DISPLAY: Record<string, number> = {
   // CHARGE. The ZAR/Paystack amount is read from products.price_cents in Supabase and must
   // be set to R9,000 separately — see D-81.
   "contentpreneur-90day-cohort": 49900,   // $499 / R9,000 🔒
-  "contentpreneur-vip-tier": 299700,      // $2,997 (charged R48,341.61) — new tier 2026-08-19
+  "contentpreneur-vip-tier": 299700,      // $2,997 — RETIRED by R18 (2026-11-28); archived in 20261128120000
+  // R18 (DECISIONS.md 2026-11-28) — the Paid Properly ladder. ZAR side lives in
+  // products.price_cents (migration 20261128120000, derived at 16.31). Deploy both together.
+  "paid-properly": 4700,                  // $47 entry course (R766.57)
+  "paid-properly-1on1": 5000,             // $50 one-click upgrade → the $97 tier (R815.50)
+  "paid-properly-group": 29700,           // $297 4-week group (R4,844.07)
+  "contentpreneur-done-with-you": 199700, // $1,997 top tier, application only (R32,571.07)
   "creator-swipe-vault": 1700,            // $17 order bump (charged R274.28 — verified live 2026-08-25)
   "asset-accelerator": 19700,             // $197 1-click upsell (charged R3,178.46 — verified live 2026-08-25)
   "personal-brand-30-days": 4900,         // $49 video course (charged R899)

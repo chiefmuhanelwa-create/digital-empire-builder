@@ -36,6 +36,14 @@ const FOUNDATION_KIT_UPSELLS = [
   "called-expert-foundations",
 ] as const satisfies readonly string[];
 
+// R18: after the $47 course — the $50 call upgrade (makes it the $97 tier), then the
+// $297 group. Draft products are invisible to the public client, so a rung that is not
+// live yet simply never shows.
+const PAID_PROPERLY_UPSELLS = [
+  "paid-properly-1on1",
+  "paid-properly-group",
+] as const satisfies readonly string[];
+
 function CheckoutSuccess() {
   const { reference } = useSearch({ from: "/checkout/success" });
   const verify = useServerFn(verifyCheckout);
@@ -72,7 +80,9 @@ function CheckoutSuccess() {
       ? NICHE_CLARITY_UPSELLS
       : purchasedSlug === "called-expert-foundation-kit"
         ? FOUNDATION_KIT_UPSELLS
-        : null;
+        : purchasedSlug === "paid-properly"
+          ? PAID_PROPERLY_UPSELLS
+          : null;
 
   return (
     <div className="min-h-screen bg-background text-foreground">

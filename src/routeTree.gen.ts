@@ -23,7 +23,9 @@ import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
 import { Route as RateCardRouteImport } from './routes/rate-card'
 import { Route as ProvisionalTaxRouteImport } from './routes/provisional-tax'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as PriceItRouteImport } from './routes/price-it'
 import { Route as PositioningRouteImport } from './routes/positioning'
+import { Route as PaidProperlyRouteImport } from './routes/paid-properly'
 import { Route as OfferBuilderRouteImport } from './routes/offer-builder'
 import { Route as NicheClarityRouteImport } from './routes/niche-clarity'
 import { Route as MediaKitRouteImport } from './routes/media-kit'
@@ -43,6 +45,7 @@ import { Route as ProductsIndexRouteImport } from './routes/products.index'
 import { Route as VerifySlugRouteImport } from './routes/verify.$slug'
 import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
 import { Route as CheckoutSuccessRouteImport } from './routes/checkout.success'
+import { Route as CheckoutPaidProperlyRouteImport } from './routes/checkout.paid-properly'
 import { Route as CheckoutFoundationRouteImport } from './routes/checkout.foundation'
 import { Route as AuthenticatedLearnRouteImport } from './routes/_authenticated/learn'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
@@ -189,9 +192,19 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PriceItRoute = PriceItRouteImport.update({
+  id: '/price-it',
+  path: '/price-it',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PositioningRoute = PositioningRouteImport.update({
   id: '/positioning',
   path: '/positioning',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PaidProperlyRoute = PaidProperlyRouteImport.update({
+  id: '/paid-properly',
+  path: '/paid-properly',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OfferBuilderRoute = OfferBuilderRouteImport.update({
@@ -286,6 +299,11 @@ const ProductsSlugRoute = ProductsSlugRouteImport.update({
 const CheckoutSuccessRoute = CheckoutSuccessRouteImport.update({
   id: '/checkout/success',
   path: '/checkout/success',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutPaidProperlyRoute = CheckoutPaidProperlyRouteImport.update({
+  id: '/checkout/paid-properly',
+  path: '/checkout/paid-properly',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CheckoutFoundationRoute = CheckoutFoundationRouteImport.update({
@@ -730,7 +748,9 @@ export interface FileRoutesByFullPath {
   '/media-kit': typeof MediaKitRoute
   '/niche-clarity': typeof NicheClarityRoute
   '/offer-builder': typeof OfferBuilderRoute
+  '/paid-properly': typeof PaidProperlyRoute
   '/positioning': typeof PositioningRoute
+  '/price-it': typeof PriceItRoute
   '/privacy': typeof PrivacyRoute
   '/provisional-tax': typeof ProvisionalTaxRoute
   '/rate-card': typeof RateCardRoute
@@ -750,6 +770,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/learn': typeof AuthenticatedLearnRouteWithChildren
   '/checkout/foundation': typeof CheckoutFoundationRoute
+  '/checkout/paid-properly': typeof CheckoutPaidProperlyRoute
   '/checkout/success': typeof CheckoutSuccessRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/verify/$slug': typeof VerifySlugRoute
@@ -840,7 +861,9 @@ export interface FileRoutesByTo {
   '/media-kit': typeof MediaKitRoute
   '/niche-clarity': typeof NicheClarityRoute
   '/offer-builder': typeof OfferBuilderRoute
+  '/paid-properly': typeof PaidProperlyRoute
   '/positioning': typeof PositioningRoute
+  '/price-it': typeof PriceItRoute
   '/privacy': typeof PrivacyRoute
   '/provisional-tax': typeof ProvisionalTaxRoute
   '/rate-card': typeof RateCardRoute
@@ -857,6 +880,7 @@ export interface FileRoutesByTo {
   '/tools': typeof ToolsRoute
   '/account': typeof AuthenticatedAccountRoute
   '/checkout/foundation': typeof CheckoutFoundationRoute
+  '/checkout/paid-properly': typeof CheckoutPaidProperlyRoute
   '/checkout/success': typeof CheckoutSuccessRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/verify/$slug': typeof VerifySlugRoute
@@ -948,7 +972,9 @@ export interface FileRoutesById {
   '/media-kit': typeof MediaKitRoute
   '/niche-clarity': typeof NicheClarityRoute
   '/offer-builder': typeof OfferBuilderRoute
+  '/paid-properly': typeof PaidProperlyRoute
   '/positioning': typeof PositioningRoute
+  '/price-it': typeof PriceItRoute
   '/privacy': typeof PrivacyRoute
   '/provisional-tax': typeof ProvisionalTaxRoute
   '/rate-card': typeof RateCardRoute
@@ -968,6 +994,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/_authenticated/learn': typeof AuthenticatedLearnRouteWithChildren
   '/checkout/foundation': typeof CheckoutFoundationRoute
+  '/checkout/paid-properly': typeof CheckoutPaidProperlyRoute
   '/checkout/success': typeof CheckoutSuccessRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/verify/$slug': typeof VerifySlugRoute
@@ -1060,7 +1087,9 @@ export interface FileRouteTypes {
     | '/media-kit'
     | '/niche-clarity'
     | '/offer-builder'
+    | '/paid-properly'
     | '/positioning'
+    | '/price-it'
     | '/privacy'
     | '/provisional-tax'
     | '/rate-card'
@@ -1080,6 +1109,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/learn'
     | '/checkout/foundation'
+    | '/checkout/paid-properly'
     | '/checkout/success'
     | '/products/$slug'
     | '/verify/$slug'
@@ -1170,7 +1200,9 @@ export interface FileRouteTypes {
     | '/media-kit'
     | '/niche-clarity'
     | '/offer-builder'
+    | '/paid-properly'
     | '/positioning'
+    | '/price-it'
     | '/privacy'
     | '/provisional-tax'
     | '/rate-card'
@@ -1187,6 +1219,7 @@ export interface FileRouteTypes {
     | '/tools'
     | '/account'
     | '/checkout/foundation'
+    | '/checkout/paid-properly'
     | '/checkout/success'
     | '/products/$slug'
     | '/verify/$slug'
@@ -1277,7 +1310,9 @@ export interface FileRouteTypes {
     | '/media-kit'
     | '/niche-clarity'
     | '/offer-builder'
+    | '/paid-properly'
     | '/positioning'
+    | '/price-it'
     | '/privacy'
     | '/provisional-tax'
     | '/rate-card'
@@ -1297,6 +1332,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard'
     | '/_authenticated/learn'
     | '/checkout/foundation'
+    | '/checkout/paid-properly'
     | '/checkout/success'
     | '/products/$slug'
     | '/verify/$slug'
@@ -1389,7 +1425,9 @@ export interface RootRouteChildren {
   MediaKitRoute: typeof MediaKitRoute
   NicheClarityRoute: typeof NicheClarityRoute
   OfferBuilderRoute: typeof OfferBuilderRoute
+  PaidProperlyRoute: typeof PaidProperlyRoute
   PositioningRoute: typeof PositioningRoute
+  PriceItRoute: typeof PriceItRoute
   PrivacyRoute: typeof PrivacyRoute
   ProvisionalTaxRoute: typeof ProvisionalTaxRoute
   RateCardRoute: typeof RateCardRoute
@@ -1405,6 +1443,7 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   ToolsRoute: typeof ToolsRoute
   CheckoutFoundationRoute: typeof CheckoutFoundationRoute
+  CheckoutPaidProperlyRoute: typeof CheckoutPaidProperlyRoute
   CheckoutSuccessRoute: typeof CheckoutSuccessRoute
   ProductsSlugRoute: typeof ProductsSlugRoute
   VerifySlugRoute: typeof VerifySlugRoute
@@ -1523,11 +1562,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/price-it': {
+      id: '/price-it'
+      path: '/price-it'
+      fullPath: '/price-it'
+      preLoaderRoute: typeof PriceItRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/positioning': {
       id: '/positioning'
       path: '/positioning'
       fullPath: '/positioning'
       preLoaderRoute: typeof PositioningRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/paid-properly': {
+      id: '/paid-properly'
+      path: '/paid-properly'
+      fullPath: '/paid-properly'
+      preLoaderRoute: typeof PaidProperlyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/offer-builder': {
@@ -1661,6 +1714,13 @@ declare module '@tanstack/react-router' {
       path: '/checkout/success'
       fullPath: '/checkout/success'
       preLoaderRoute: typeof CheckoutSuccessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout/paid-properly': {
+      id: '/checkout/paid-properly'
+      path: '/checkout/paid-properly'
+      fullPath: '/checkout/paid-properly'
+      preLoaderRoute: typeof CheckoutPaidProperlyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/checkout/foundation': {
@@ -2395,7 +2455,9 @@ const rootRouteChildren: RootRouteChildren = {
   MediaKitRoute: MediaKitRoute,
   NicheClarityRoute: NicheClarityRoute,
   OfferBuilderRoute: OfferBuilderRoute,
+  PaidProperlyRoute: PaidProperlyRoute,
   PositioningRoute: PositioningRoute,
+  PriceItRoute: PriceItRoute,
   PrivacyRoute: PrivacyRoute,
   ProvisionalTaxRoute: ProvisionalTaxRoute,
   RateCardRoute: RateCardRoute,
@@ -2411,6 +2473,7 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   ToolsRoute: ToolsRoute,
   CheckoutFoundationRoute: CheckoutFoundationRoute,
+  CheckoutPaidProperlyRoute: CheckoutPaidProperlyRoute,
   CheckoutSuccessRoute: CheckoutSuccessRoute,
   ProductsSlugRoute: ProductsSlugRoute,
   VerifySlugRoute: VerifySlugRoute,

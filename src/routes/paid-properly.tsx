@@ -1,0 +1,569 @@
+// ⛔ FACT-LOCK — LIVE PUBLIC SALES COPY. Every figure on this page is in the CLAUDE.md
+// verified table or the R18 ruling (DECISIONS.md 2026-11-28). Never add one that is not.
+// Never name the employer, workplace or industry. Never name a real person (Article IV).
+// Award claims: say "award-winning", state no total. Never date the 780,000-follower loss.
+//
+// LAYOUT mirrors the Mocha "Turn Content Into Cash" starter-kit page section for section
+// (founder instruction 2026-11-28: "feel, look and be like this one exactly").
+// Deliberately NOT carried over from that page, because each one is banned or invented:
+// the cross-platform follower total, the Netflix/Samsung/Coca-Cola/Red Bull logo line,
+// "100K+ subscribers", "5,000+ copies", the three named testimonials, the resetting
+// countdown, "347 joined this week", the struck-through "normally $497" anchors, the
+// income-in-67-days promise and the SAVE10 exit popup. Real receipts sit in those slots.
+
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { formatPrice } from "@/lib/gardens";
+import { useCountry } from "@/lib/currency";
+import { Reveal } from "@/components/funnel";
+import {
+  ArrowRight,
+  Check,
+  X,
+  Clock,
+  TrendingDown,
+  DollarSign,
+  Users,
+  BookOpen,
+  FileText,
+  MessageCircle,
+  Calculator,
+  Award,
+  Newspaper,
+  Moon,
+  Receipt,
+  ShieldCheck,
+} from "lucide-react";
+
+const SLUG = "paid-properly";
+const CHECKOUT = "/checkout/paid-properly";
+
+export const Route = createFileRoute("/paid-properly")({
+  head: () => ({
+    meta: [
+      { title: "Your Side Hustle Is Underpaid — The Paid Properly System" },
+      {
+        name: "description",
+        content:
+          "13 lessons for freelancers who already get paid per job. Price your next job from a formula and get the deposit in 7 days — without needing more followers.",
+      },
+      { property: "og:image", content: "/paid-properly/course-preview.jpg" },
+    ],
+  }),
+  component: PaidProperly,
+});
+
+const STAGES = [
+  {
+    t: "Discovery — Who Am I, and What Do I Have?",
+    d: "Your SWOT statement and your Mindset × Skillset × Toolset score. Anything multiplied by zero is zero — find your zero first.",
+  },
+  {
+    t: "Positioning — I Help Who, With What",
+    d: "One line for your bio that tells the right client you are for them. Stop competing with everyone.",
+  },
+  {
+    t: "Content — One Job = Seven Posts",
+    d: "You don't make content. You keep the content your paid job already made. Before-and-after, behind the scenes, the client's reaction.",
+    points: ["Entertain gets attention", "Educate earns respect", "Encourage builds trust", "Earn gets you paid"],
+  },
+  {
+    t: "System — How a Post Becomes a Booking",
+    d: "Post → call to action → WhatsApp → price list → booking. It works while you sleep, using WhatsApp Business you already have.",
+  },
+  {
+    t: "Community — Own Your People",
+    d: "Followers are rented. Numbers are owned. Collect them at every job and every screening.",
+  },
+  {
+    t: "PAIDS — Five Ways to Get Paid",
+    d: "Products, ads and affiliates, information, deals, services. Stop living on one kind of income.",
+  },
+  {
+    t: "Pricing — The Formula and the Deposit Rule",
+    d: "(Time × Rate + Costs) × Skill × Client Use. Then: no deposit, no date — 50% before the shoot, the balance before the final files, and the exact WhatsApp message to send.",
+  },
+];
+
+function PaidProperly() {
+  const country = useCountry();
+  const { data: product } = useQuery({
+    queryKey: ["product", SLUG],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("products")
+        .select("slug,title,price_cents,currency,is_free")
+        .eq("slug", SLUG)
+        .maybeSingle();
+      if (error) throw error;
+      return data;
+    },
+  });
+  // "$47" is the SSR fallback only; display and charge both come from USD_DISPLAY.
+  const price = product
+    ? formatPrice(product.price_cents, product.currency, product.is_free, product.slug, country)
+    : "$47";
+
+  return (
+    <div className="funnel pp-light bg-[#FAFAF7] text-neutral-900 min-h-screen">
+      {/* Logo Header */}
+      <header className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-lg border-b border-neutral-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between gap-4">
+          <Link to="/" className="flex items-center gap-3 hover:opacity-80" style={{ textDecoration: "none" }}>
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-yellow-500 to-orange-500 flex items-center justify-center">
+              <BookOpen className="w-6 h-6 text-black" />
+            </div>
+            <span className="text-xl sm:text-2xl font-black grad-gold">CONTENTPRENEUR</span>
+          </Link>
+          <Link
+            to={CHECKOUT}
+            className="hidden sm:inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-yellow-500 to-orange-500 px-5 py-2.5 text-sm font-black text-black"
+            style={{ textDecoration: "none" }}
+          >
+            Get it — {price}
+          </Link>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="pt-28 pb-16 sm:py-36 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-amber-50 via-white to-[#FAFAF7]" />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <Reveal className="text-center mb-12">
+            <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-amber-700 mb-5">
+              For freelancers who already get paid per job
+            </p>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black mb-6 leading-tight">
+              Your Side Hustle Is <span className="grad-gold">Underpaid.</span>
+              <span className="text-neutral-600 block mt-3 text-2xl sm:text-3xl md:text-4xl">
+                Price your next job and get the deposit in 7 days.
+              </span>
+            </h1>
+            <p className="text-lg sm:text-xl md:text-2xl text-neutral-700 max-w-4xl mx-auto mb-4">
+              (Without needing more followers, chasing clients for money, or waiting to go viral)
+            </p>
+            <p className="text-base sm:text-lg text-neutral-600 max-w-3xl mx-auto mb-8 px-4">
+              The 13-lesson system I teach photographers, videographers, editors and creators who
+              are good at the work — and guess the price. One formula, one deposit rule, one
+              booking path. <span className="font-bold text-amber-700">{price}</span>, once.
+            </p>
+
+            <div className="relative max-w-3xl mx-auto mb-10">
+              <img
+                src="/paid-properly/course-preview.jpg"
+                alt="Lesson 11 of the course: the pricing formula worked through on a real six-hour job"
+                className="w-full rounded-3xl shadow-2xl border border-neutral-200"
+                loading="eager"
+                width={1280}
+                height={720}
+              />
+              <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white border border-yellow-500/40 px-4 py-1.5 text-xs sm:text-sm font-bold text-amber-700">
+                Inside lesson 11 · the formula on a real job
+              </span>
+            </div>
+
+            <BuyButton price={price} label={`Get The Paid Properly System For ${price}`} />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* The Problem - Agitation */}
+      <section className="py-16 sm:py-24 relative">
+        <div className="absolute inset-0 bg-gradient-to-b from-[#FAFAF7] via-red-50/70 to-[#FAFAF7]" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <Reveal className="text-center mb-12">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black mb-6 leading-tight px-4">
+              You're Not Underpaid Because You're Not Good…
+              <span className="text-red-600 block mt-2">You're Underpaid Because Nobody Taught You The Business</span>
+            </h2>
+          </Reveal>
+
+          <div className="max-w-4xl mx-auto mb-12 px-4 space-y-5 text-base sm:text-lg md:text-xl text-neutral-700">
+            <Reveal><p>A client messages you. "How much?"</p></Reveal>
+            <Reveal><p>You freeze. You think about rent. You think about the person down the road who does it cheaper. You type a number and hope.</p></Reveal>
+            <Reveal><p className="text-xl sm:text-2xl font-bold text-neutral-900">"Cool. I'll pay you next week."</p></Reveal>
+            <Reveal><p>You do the shoot anyway. You edit all night. You send every file.</p></Reveal>
+            <Reveal><p>Next week becomes next month. <span className="text-red-600 font-bold">Then they stop reading your messages.</span></p></Reveal>
+            <Reveal><p>Here's the truth nobody tells freelancers:</p></Reveal>
+            <Reveal><p className="text-lg sm:text-xl md:text-2xl font-black grad-gold">Busy is not paid. Famous is not paid.</p></Reveal>
+            <Reveal><p>Somebody else decides what you earn — and you find out afterwards. The client names the budget. The agency names the date. You say yes because you're scared they'll leave.</p></Reveal>
+            <Reveal>
+              <p>
+                The freelancers who get paid properly aren't more talented. They stopped being a
+                creative who hopes, and became a <span className="font-bold text-amber-700">business person who creates</span>.
+              </p>
+            </Reveal>
+          </div>
+
+          {/* Comparison Graphic */}
+          <div className="grid md:grid-cols-2 gap-8">
+            <Reveal>
+              <div className="h-full bg-red-500/5 border-2 border-red-500/30 rounded-3xl p-8">
+                <div className="flex items-center gap-3 mb-6">
+                  <X className="w-10 h-10 text-red-500" />
+                  <h3 className="text-2xl font-black text-red-600">The Guesser</h3>
+                </div>
+                <ul className="space-y-3 text-neutral-700">
+                  <Li icon={<TrendingDown className="w-5 h-5 text-red-500" />}>Prices by feeling — a new number for every client</Li>
+                  <Li icon={<Clock className="w-5 h-5 text-red-500" />}>No deposit, no contract — sends files and waits</Li>
+                  <Li icon={<DollarSign className="w-5 h-5 text-red-500" />}>Gives away the usage for free</Li>
+                  <Li icon={<Users className="w-5 h-5 text-red-500" />}>Posts everything, gets booked by luck</Li>
+                </ul>
+              </div>
+            </Reveal>
+            <Reveal delay={120}>
+              <div className="h-full bg-green-500/5 border-2 border-green-500/30 rounded-3xl p-8">
+                <div className="flex items-center gap-3 mb-6">
+                  <Check className="w-10 h-10 text-green-500" />
+                  <h3 className="text-2xl font-black text-green-700">The Contentpreneur</h3>
+                </div>
+                <ul className="space-y-3 text-neutral-700">
+                  <Li icon={<Check className="w-5 h-5 text-green-500" />}>Prices from a formula — and can defend every rand</Li>
+                  <Li icon={<Check className="w-5 h-5 text-green-500" />}>50% before the shoot. Balance before the final files</Li>
+                  <Li icon={<Check className="w-5 h-5 text-green-500" />}>Charges more when the client uses it for marketing</Li>
+                  <Li icon={<Check className="w-5 h-5 text-green-500" />}>One line in the bio — the right clients book on WhatsApp</Li>
+                </ul>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* The Solution */}
+      <section className="py-16 sm:py-24 relative">
+        <div className="absolute inset-0 bg-gradient-to-b from-[#FAFAF7] via-blue-50/70 to-[#FAFAF7]" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <Reveal className="text-center mb-16">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black mb-4 leading-tight px-4">
+              Introducing: <span className="grad-gold">The Paid Properly System</span>
+            </h2>
+            <p className="text-lg sm:text-xl md:text-2xl text-neutral-700 px-4">
+              7 stages from "how much do I charge?" to booked and paid upfront
+            </p>
+            <p className="text-base sm:text-lg text-neutral-600 mt-4 px-4">
+              13 video lessons · 1 hour 42 minutes · watch it on your phone in one evening, use it on your next job
+            </p>
+          </Reveal>
+
+          {/* What's Inside */}
+          <div className="grid md:grid-cols-2 gap-4 sm:gap-6 md:gap-8 mb-16">
+            {STAGES.map((s, i) => (
+              <Reveal key={s.t} delay={i * 80} className={i === STAGES.length - 1 ? "md:col-span-2" : ""}>
+                <div className="card-glass h-full p-4 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl">
+                  <div className="flex items-start gap-3 mb-3 sm:mb-4">
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-gradient-to-br from-yellow-500 to-orange-500 flex items-center justify-center flex-shrink-0">
+                      <span className="text-black font-black text-sm sm:text-base">{i + 1}</span>
+                    </div>
+                    <h3 className="text-base sm:text-lg md:text-xl font-black leading-tight">{s.t}</h3>
+                  </div>
+                  <p className="text-sm sm:text-base text-neutral-700 mb-2">{s.d}</p>
+                  {s.points && (
+                    <ul className="space-y-1 text-xs sm:text-sm text-neutral-600">
+                      {s.points.map((p) => (
+                        <li key={p}>• {p}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </Reveal>
+            ))}
+          </div>
+
+          {/* Included */}
+          <Reveal>
+            <div className="bg-gradient-to-br from-green-500/10 to-emerald-500/10 border-2 border-green-500/30 rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-12">
+              <h3 className="text-xl sm:text-2xl md:text-3xl font-black mb-6 sm:mb-8 text-center px-4">
+                INCLUDED IN THE {price} SYSTEM:
+              </h3>
+              <div className="grid md:grid-cols-2 gap-4 sm:gap-6">
+                <Inc icon={<BookOpen />} title="13 video lessons (1h42)">Every stage, recorded live in a real masterclass with working creatives</Inc>
+                <Inc icon={<Calculator />} title="The pricing formula">Your rate from what you need a month and the hours you can actually sell</Inc>
+                <Inc icon={<MessageCircle />} title="The deposit WhatsApp message">Copy it, save it as a quick reply, send it before your next shoot</Inc>
+                <Inc icon={<FileText />} title="Your next 7 days">One positioning line, one price list, three posts and one deposit — in a week</Inc>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Proof & Authority */}
+      <section className="py-16 sm:py-24 relative">
+        <div className="absolute inset-0 bg-gradient-to-b from-[#FAFAF7] via-purple-50/70 to-[#FAFAF7]" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <Reveal className="text-center mb-16">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black mb-4 leading-tight px-4">
+              This Isn't Theory. <span className="grad-gold block mt-2 sm:inline sm:mt-0">These Are Receipts.</span>
+            </h2>
+          </Reveal>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 md:gap-6 mb-12 sm:mb-16">
+            <Stat icon={<Receipt className="text-red-600" />} big="R350" tone="text-red-600">My first brand deal, 2017. I guessed.</Stat>
+            <Stat icon={<DollarSign className="text-green-500" />} big="R15K → R45K" tone="text-green-700">My standing rate, then one job costed and quoted properly. April 2020</Stat>
+            <Stat icon={<DollarSign className="text-green-500" />} big="$22,180.93" tone="text-green-700">Remitted by Meta, 2021–2025</Stat>
+            <Stat icon={<BookOpen className="text-blue-500" />} big="2 books" tone="text-blue-700">Published author</Stat>
+            <Stat icon={<Newspaper className="text-yellow-500" />} big="Press" tone="text-amber-700">Sunday Times · News24</Stat>
+            <Stat icon={<Moon className="text-purple-500" />} big="Night shifts" tone="text-purple-700">Built while working a full-time job</Stat>
+          </div>
+
+          {/* In place of testimonials: receipts that cannot be faked. */}
+          <div className="grid md:grid-cols-3 gap-4 sm:gap-6">
+            {[
+              {
+                h: "The report nobody asked for",
+                b: "In 2019–2020 I sent unprompted performance reports to three agencies after their campaigns. One replied that I was the only influencer who had ever done it.",
+              },
+              {
+                h: "The price I didn't know",
+                b: "My first brand deal paid R350. My second, the same month, paid R750. I wasn't worth more the second time. I just guessed higher.",
+              },
+              {
+                h: "The lesson that cost me",
+                b: "I went to SARS before they came to me. Nobody prompted me and nobody audited me. And it still went wrong. That's why the deposit rule comes with a reserve.",
+              },
+            ].map((c, i) => (
+              <Reveal key={c.h} delay={i * 100}>
+                <div className="card-glass h-full p-4 sm:p-6 rounded-xl sm:rounded-2xl">
+                  <Award className="w-6 h-6 text-yellow-500 mb-3" />
+                  <p className="font-black text-base sm:text-lg mb-2">{c.h}</p>
+                  <p className="text-sm sm:text-base text-neutral-800">{c.b}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Value Stack */}
+      <section className="py-16 sm:py-24 relative">
+        <div className="absolute inset-0 bg-gradient-to-b from-[#FAFAF7] via-amber-50/80 to-[#FAFAF7]" />
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <Reveal className="text-center mb-12">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black mb-4 leading-tight px-4">
+              Here's Everything You Get Today <span className="grad-gold">For {price}</span>
+            </h2>
+          </Reveal>
+
+          <div className="bg-gradient-to-br from-white to-neutral-50 border border-neutral-200 rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-12 mb-6 sm:mb-8">
+            <div className="space-y-3 sm:space-y-4 mb-6 sm:mb-8">
+              {[
+                "13 video lessons — all 7 stages",
+                "The pricing formula, worked on a real job",
+                "The deposit rule + the WhatsApp message to send",
+                "The post-to-booking WhatsApp system",
+                "Your 7-day action plan",
+                "Lifetime access, on any phone",
+              ].map((item) => (
+                <div key={item} className="flex justify-between items-center pb-3 sm:pb-4 border-b border-neutral-200 gap-2">
+                  <span className="text-sm sm:text-base text-neutral-800">{item}</span>
+                  <Check className="w-5 h-5 text-green-500 flex-shrink-0" />
+                </div>
+              ))}
+            </div>
+            <div className="border-t-2 border-yellow-500/30 pt-4 sm:pt-6">
+              <div className="flex justify-between items-center gap-2">
+                <span className="text-lg sm:text-xl md:text-2xl font-black">Your Investment Today:</span>
+                <span className="text-3xl sm:text-4xl md:text-5xl font-black grad-gold">{price}</span>
+              </div>
+              <p className="text-center text-xs sm:text-sm text-green-700 mt-3 sm:mt-4">
+                One properly priced job pays for this. Charged in rand at checkout.
+              </p>
+            </div>
+          </div>
+
+          <BuyButton price={price} label={`YES — Get The Paid Properly System For ${price}`} full />
+          <p className="text-center text-xs sm:text-sm text-neutral-600 mt-3">
+            Instant access • Watch on your phone • Lifetime access
+          </p>
+        </div>
+      </section>
+
+      {/* Risk Reversal — ⚠️ R18: wording needs founder sign-off before publish. */}
+      <section className="py-16 relative">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <div className="bg-gradient-to-br from-green-500/10 to-emerald-500/10 border-2 border-green-500/30 rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-black mb-4 sm:mb-6 text-center px-4">
+                Do The Work. If It Fails You, I Refund You.
+              </h2>
+              <div className="space-y-3 sm:space-y-4 text-sm sm:text-base md:text-lg text-neutral-800 leading-relaxed">
+                <p>Listen. I lost an Instagram account of 780,000 followers. My ad account was terminated and two appeals were refused. I know what it costs to build on something somebody else controls.</p>
+                <p>So here's my promise:</p>
+                <p className="font-bold text-neutral-900">Watch the 13 lessons. Run your next job through the formula. Send the deposit message to one real client.</p>
+                <p>If you do all of that and you still don't have a price you'd actually send — email me your numbers.</p>
+              </div>
+              <p className="text-base sm:text-lg md:text-xl font-black text-green-700 text-center mt-4">I'll refund every cent.</p>
+              <p className="text-sm sm:text-base md:text-lg text-neutral-700 text-center mt-3 italic">You understand? Because you understand.</p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Why the price — and the ladder (affiliation, honestly offered) */}
+      <section className="py-16 relative">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal className="text-center">
+            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-black mb-4 sm:mb-6 leading-tight px-4">
+              Why {price}? <span className="grad-gold block mt-2 sm:inline sm:mt-0">(And What If You Want Me In Your Corner?)</span>
+            </h2>
+            <p className="text-sm sm:text-base md:text-lg text-neutral-700 mb-3 sm:mb-4 max-w-3xl mx-auto px-4">
+              Because it's less than the one job you're underpricing right now. I'd rather you start this week than save up for something bigger.
+            </p>
+            <p className="text-sm sm:text-base md:text-lg text-neutral-700 mb-8 max-w-3xl mx-auto px-4">
+              Some people don't want to do it alone. That's fine. After checkout you can add:
+            </p>
+          </Reveal>
+          <div className="grid sm:grid-cols-2 gap-4">
+            <Reveal>
+              <div className="card-glass h-full rounded-2xl p-6">
+                <p className="text-xs font-bold uppercase tracking-wider text-amber-700">Upgrade · $97 total</p>
+                <p className="mt-2 text-lg font-black">A 1:1 call with me</p>
+                <p className="mt-2 text-sm text-neutral-700">Bring your price, your line and your 7-day plan. We fix them together.</p>
+              </div>
+            </Reveal>
+            <Reveal delay={100}>
+              <div className="card-glass h-full rounded-2xl p-6">
+                <p className="text-xs font-bold uppercase tracking-wider text-amber-700">Group · $297</p>
+                <p className="mt-2 text-lg font-black">4 weeks, a small group</p>
+                <p className="mt-2 text-sm text-neutral-700">Other freelancers doing the same work, and me checking your numbers every week.</p>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section className="py-16 sm:py-24 relative">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal className="text-center">
+            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-black mb-4 leading-tight px-4">
+              The Question Isn't <span className="grad-gold block mt-2 sm:inline sm:mt-0">"Can I Afford {price}?"</span>
+            </h2>
+            <p className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold text-neutral-900 mb-6 sm:mb-8 px-4">
+              It's "Can I Afford Another Job At The Wrong Price?"
+            </p>
+            <div className="space-y-2 text-sm sm:text-base md:text-lg text-neutral-700 mb-6 sm:mb-8 px-4">
+              <p className="mx-auto">You're doing the jobs anyway.</p>
+              <p className="mx-auto">What if you could name your price without your voice shaking?</p>
+              <p className="mx-auto">What if the money landed before you picked up the camera?</p>
+              <p className="mx-auto">What if you were the one name people think of when they need what you do?</p>
+            </div>
+            <p className="text-base sm:text-lg md:text-xl font-bold text-neutral-900 mb-6 sm:mb-8 px-4">
+              That starts with a system. And the system is {price}.
+            </p>
+            <BuyButton price={price} label={`YES — Get The Paid Properly System For ${price}`} />
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-xs sm:text-sm text-neutral-600 px-4">
+              <span className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-green-500" />Secure checkout</span>
+              <span className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" />Instant access</span>
+              <span className="flex items-center gap-2"><Check className="w-4 h-4 text-green-500" />Do-the-work refund</span>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="py-16 relative">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal className="text-center mb-12">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black mb-4 leading-tight px-4">
+              Common Questions <span className="grad-gold">Answered</span>
+            </h2>
+          </Reveal>
+          <div className="space-y-4 sm:space-y-6">
+            {[
+              {
+                q: "I've never been paid for a job yet. Is this for me?",
+                a: "Not yet. This is for people who already get paid and want to get paid properly. Do your first paid job — even a small one — then come back. Until then, follow @nochill_god for free.",
+              },
+              {
+                q: "I only have a few hundred followers.",
+                a: "Followers are not the price. A paid job is. The formula works on your hours, your costs, your skill and how the client uses the work — not your follower count.",
+              },
+              {
+                q: "I'm an influencer, not a photographer. Does it apply?",
+                a: "Yes. An influencer is a freelancer whose product is a post. The client-use part of the formula is where most influencers lose the most money.",
+              },
+              {
+                q: "Is it live or recorded?",
+                a: "Recorded — a live masterclass cut into 13 lessons, 1 hour 42 minutes. If you want me live, add the 1:1 call or the 4-week group after checkout.",
+              },
+              {
+                q: "Do I pay in dollars?",
+                a: "The price is shown in dollars. South Africans are charged in rand at checkout through Paystack.",
+              },
+              {
+                q: "What if I don't have time?",
+                a: "Each lesson is 2 to 16 minutes. Watch one a night. The 7-day plan is built for people with a full-time job — I built mine on night shifts.",
+              },
+            ].map((f, i) => (
+              <Reveal key={f.q} delay={i * 50}>
+                <div className="card-glass p-4 sm:p-6 rounded-xl sm:rounded-2xl">
+                  <h3 className="text-base sm:text-lg md:text-xl font-black mb-2">{f.q}</h3>
+                  <p className="text-sm sm:text-base text-neutral-700">{f.a}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-neutral-200 py-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <p className="text-sm text-neutral-600 mb-2">
+            Questions? Email <span className="text-amber-700 select-all">info@nochill.co.za</span>
+          </p>
+          <p className="text-sm text-neutral-500">
+            © {new Date().getFullYear()} NOCHILL PTY LTD — Building Contentpreneurs For Children's Children
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+function BuyButton({ label, full = false }: { price: string; label: string; full?: boolean }) {
+  return (
+    <Link
+      to={CHECKOUT}
+      className={`${full ? "flex w-full" : "inline-flex w-full sm:w-auto"} items-center justify-center gap-2 sm:gap-3 px-6 sm:px-10 py-4 sm:py-5 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-full text-black font-black text-base sm:text-xl md:text-2xl glow-gold transition-transform hover:scale-[1.03] active:scale-[0.97] shadow-2xl max-w-2xl mx-auto min-h-[56px]`}
+      style={{ textDecoration: "none" }}
+    >
+      <span className="text-center">{label}</span>
+      <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0" />
+    </Link>
+  );
+}
+
+function Li({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <li className="flex items-start gap-2">
+      <span className="flex-shrink-0 mt-0.5">{icon}</span>
+      <span>{children}</span>
+    </li>
+  );
+}
+
+function Inc({ icon, title, children }: { icon: React.ReactElement; title: string; children: React.ReactNode }) {
+  return (
+    <div className="flex items-start gap-3 sm:gap-4">
+      <span className="text-green-500 flex-shrink-0 [&>svg]:w-6 [&>svg]:h-6 sm:[&>svg]:w-8 sm:[&>svg]:h-8">{icon}</span>
+      <div>
+        <h4 className="font-black text-sm sm:text-base mb-1">{title}</h4>
+        <p className="text-xs sm:text-sm text-neutral-700">{children}</p>
+      </div>
+    </div>
+  );
+}
+
+function Stat({ icon, big, tone, children }: { icon: React.ReactElement; big: string; tone: string; children: React.ReactNode }) {
+  return (
+    <Reveal>
+      <div className="card-glass h-full p-3 sm:p-4 md:p-6 rounded-xl sm:rounded-2xl text-center">
+        <span className="flex justify-center mb-2 sm:mb-3 [&>svg]:w-6 [&>svg]:h-6 sm:[&>svg]:w-8 sm:[&>svg]:h-8 md:[&>svg]:w-10 md:[&>svg]:h-10">{icon}</span>
+        <p className={`text-base sm:text-xl md:text-2xl font-black ${tone}`}>{big}</p>
+        <p className="text-xs sm:text-sm text-neutral-700">{children}</p>
+      </div>
+    </Reveal>
+  );
+}
