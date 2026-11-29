@@ -91,6 +91,10 @@ export const initializeCheckout = createServerFn({ method: "POST" })
         utmMedium: z.string().max(120).optional(),
         utmCampaign: z.string().max(120).optional(),
         bumpSlugs: z.array(z.string().min(1).max(120)).max(3).optional(),
+        // Tools that sell their own output (the Price It PDF) send the buyer back
+        // to the tool instead of /checkout/success. Allowlisted, never free text,
+        // so this can't be turned into an open redirect.
+        returnPath: z.enum(["/price-it"]).optional(),
       })
       .parse(input),
   )
@@ -238,7 +242,7 @@ export const initializeCheckout = createServerFn({ method: "POST" })
     // 3. Initialize Paystack transaction
     const host = getRequestHost();
     const protocol = host.includes("localhost") ? "http" : "https";
-    const callbackUrl = `${protocol}://${host}/checkout/success`;
+    const callbackUrl = `${protocol}://${host}${data.returnPath ?? "/checkout/success"}`;
 
     const ref = `chkplt_${order.id.replace(/-/g, "")}`;
     const initRes = await fetch("https://api.paystack.co/transaction/initialize", {
