@@ -308,6 +308,42 @@ function PaidProperly() {
             </h2>
           </Reveal>
 
+          {/* Industry recognition — CREDIBILITY-BANK §5, E1. Wording is fixed there:
+              "named one of", never a rank (HUMANZ listed the twenty in no particular
+              order), never counted as an award, no other honouree named or shown.
+              Photo © SLS Media (Stephen Obi) — credited below; confirm commercial use. */}
+          <Reveal className="mb-10 sm:mb-14">
+            <div className="card-glass overflow-hidden rounded-2xl sm:rounded-3xl grid md:grid-cols-5 items-center">
+              <div className="md:col-span-2 bg-neutral-100">
+                <img
+                  src="/paid-properly/humanz-top20.jpg"
+                  alt="Ndivhuwo holding his framed HUMANZ Top 20 Creators Worth Following 2026 portrait"
+                  className="w-full h-full object-cover aspect-[4/5] md:aspect-auto md:max-h-[560px]"
+                  loading="lazy"
+                  width={733}
+                  height={1100}
+                />
+              </div>
+              <div className="md:col-span-3 p-6 sm:p-8 md:p-10">
+                <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-amber-700 mb-3">
+                  Recognised by the industry that pays creators
+                </p>
+                <h3 className="text-2xl sm:text-3xl md:text-4xl font-black leading-tight mb-4">
+                  Named one of HUMANZ South Africa's <span className="grad-gold">Top 20 Creators Worth Following 2026</span>
+                </h3>
+                <p className="text-base sm:text-lg text-neutral-700 mb-3">
+                  HUMANZ connects brands with creators. This didn't come from my followers or my own
+                  page — it came from inside the industry that decides which creators brands get shown.
+                </p>
+                <p className="text-base sm:text-lg text-neutral-700">
+                  The same guy who once charged R350 because he didn't know better. The difference
+                  wasn't more followers. It was learning the business.
+                </p>
+                <p className="mt-5 text-xs text-neutral-500">Photo: Stephen Obi / SLS Media · February 2026</p>
+              </div>
+            </div>
+          </Reveal>
+
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 md:gap-6 mb-12 sm:mb-16">
             <Stat icon={<Receipt className="text-red-600" />} big="R350" tone="text-red-600">My first brand deal, 2017. I guessed.</Stat>
             <Stat icon={<DollarSign className="text-green-500" />} big="R15K → R45K" tone="text-green-700">My standing rate, then one job costed and quoted properly. April 2020</Stat>
