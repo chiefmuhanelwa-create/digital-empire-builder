@@ -49,7 +49,16 @@ export const Route = createFileRoute("/paid-properly")({
         content:
           "13 lessons for creators who are already getting paid — just not properly. Price your next deal from a formula and get paid upfront, without needing more followers.",
       },
-      { property: "og:image", content: "/paid-properly/course-preview.jpg" },
+      // Share cards (WhatsApp, Instagram, Facebook) otherwise inherit the root's
+      // "CHKPLT — …" title on a contentpreneur.africa link.
+      { property: "og:title", content: "Famous Is Not Paid — The Paid Properly System" },
+      {
+        property: "og:description",
+        content: "My first brand deal paid R350. I guessed. 13 lessons to price your next deal properly and get paid before you post.",
+      },
+      { property: "og:url", content: "https://contentpreneur.africa/paid-properly" },
+      { property: "og:image", content: "https://contentpreneur.africa/paid-properly/course-preview.jpg" },
+      { name: "author", content: "Contentpreneur Africa" },
     ],
   }),
   component: PaidProperly,
