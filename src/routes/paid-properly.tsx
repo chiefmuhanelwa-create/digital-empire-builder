@@ -43,11 +43,11 @@ const CHECKOUT = "/checkout/paid-properly";
 export const Route = createFileRoute("/paid-properly")({
   head: () => ({
     meta: [
-      { title: "Your Side Hustle Is Underpaid — The Paid Properly System" },
+      { title: "Famous Is Not Paid — The Paid Properly System" },
       {
         name: "description",
         content:
-          "13 lessons for freelancers who already get paid per job. Price your next job from a formula and get the deposit in 7 days — without needing more followers.",
+          "13 lessons for creators who are already getting paid — just not properly. Price your next deal from a formula and get paid upfront, without needing more followers.",
       },
       { property: "og:image", content: "/paid-properly/course-preview.jpg" },
     ],
@@ -62,11 +62,11 @@ const STAGES = [
   },
   {
     t: "Positioning — I Help Who, With What",
-    d: "One line for your bio that tells the right client you are for them. Stop competing with everyone.",
+    d: "One line for your bio that tells the right brands and clients exactly what you're for. Stop competing with every creator.",
   },
   {
-    t: "Content — One Job = Seven Posts",
-    d: "You don't make content. You keep the content your paid job already made. Before-and-after, behind the scenes, the client's reaction.",
+    t: "Content — One Paid Job = Seven Posts",
+    d: "You don't make content. You keep the content your paid work already made — behind the scenes, before-and-after, the reaction. Posting with a purpose, not posting for likes.",
     points: ["Entertain gets attention", "Educate earns respect", "Encourage builds trust", "Earn gets you paid"],
   },
   {
@@ -75,7 +75,7 @@ const STAGES = [
   },
   {
     t: "Community — Own Your People",
-    d: "Followers are rented. Numbers are owned. Collect them at every job and every screening.",
+    d: "Followers are rented — an account can be taken away. Numbers and emails are owned. Move your people somewhere no algorithm can take them.",
   },
   {
     t: "PAIDS — Five Ways to Get Paid",
@@ -83,7 +83,7 @@ const STAGES = [
   },
   {
     t: "Pricing — The Formula and the Deposit Rule",
-    d: "(Time × Rate + Costs) × Skill × Client Use. Then: no deposit, no date — 50% before the shoot, the balance before the final files, and the exact WhatsApp message to send.",
+    d: "(Time × Rate + Costs) × Skill × Client Use. Client use is where creators lose the most — when a brand puts your video in its adverts, the price goes up. Then: no deposit, no date, and the exact WhatsApp message to send.",
   },
 ];
 
@@ -134,21 +134,21 @@ function PaidProperly() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <Reveal className="text-center mb-12">
             <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-amber-700 mb-5">
-              For freelancers who already get paid per job
+              For creators who are already getting paid — just not properly
             </p>
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black mb-6 leading-tight">
-              Your Side Hustle Is <span className="grad-gold">Underpaid.</span>
+              Famous Is <span className="grad-gold">Not Paid.</span>
               <span className="text-neutral-600 block mt-3 text-2xl sm:text-3xl md:text-4xl">
-                Price your next job and get the deposit in 7 days.
+                Price your next deal properly — and get paid before you post.
               </span>
             </h1>
             <p className="text-lg sm:text-xl md:text-2xl text-neutral-700 max-w-4xl mx-auto mb-4">
-              (Without needing more followers, chasing clients for money, or waiting to go viral)
+              (Without needing more followers, begging brands, or waiting to go viral)
             </p>
             <p className="text-base sm:text-lg text-neutral-600 max-w-3xl mx-auto mb-8 px-4">
-              The 13-lesson system I teach photographers, videographers, editors and creators who
-              are good at the work — and guess the price. One formula, one deposit rule, one
-              booking path. <span className="font-bold text-amber-700">{price}</span>, once.
+              My first brand deal paid R350. I guessed that number. This is the 13-lesson system I
+              wish someone had handed me — one formula for your price, one rule for getting paid,
+              one path from a post to a booking. <span className="font-bold text-amber-700">{price}</span>, once.
             </p>
 
             <div className="relative max-w-3xl mx-auto mb-10">
@@ -176,24 +176,24 @@ function PaidProperly() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <Reveal className="text-center mb-12">
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black mb-6 leading-tight px-4">
-              You're Not Underpaid Because You're Not Good…
+              You're Not Underpaid Because You're Not Famous Enough…
               <span className="text-red-600 block mt-2">You're Underpaid Because Nobody Taught You The Business</span>
             </h2>
           </Reveal>
 
           <div className="max-w-4xl mx-auto mb-12 px-4 space-y-5 text-base sm:text-lg md:text-xl text-neutral-700">
-            <Reveal><p>A client messages you. "How much?"</p></Reveal>
-            <Reveal><p>You freeze. You think about rent. You think about the person down the road who does it cheaper. You type a number and hope.</p></Reveal>
-            <Reveal><p className="text-xl sm:text-2xl font-bold text-neutral-900">"Cool. I'll pay you next week."</p></Reveal>
-            <Reveal><p>You do the shoot anyway. You edit all night. You send every file.</p></Reveal>
-            <Reveal><p>Next week becomes next month. <span className="text-red-600 font-bold">Then they stop reading your messages.</span></p></Reveal>
-            <Reveal><p>Here's the truth nobody tells freelancers:</p></Reveal>
-            <Reveal><p className="text-lg sm:text-xl md:text-2xl font-black grad-gold">Busy is not paid. Famous is not paid.</p></Reveal>
-            <Reveal><p>Somebody else decides what you earn — and you find out afterwards. The client names the budget. The agency names the date. You say yes because you're scared they'll leave.</p></Reveal>
+            <Reveal><p>A brand slides into your DMs. "Love your content! What are your rates?"</p></Reveal>
+            <Reveal><p>You freeze. You don't have a rate card. You think about your follower count. You think about the creator with double yours. You type a number and hope.</p></Reveal>
+            <Reveal><p className="text-xl sm:text-2xl font-bold text-neutral-900">They say yes. Immediately.</p></Reveal>
+            <Reveal><p>That's how you know. <span className="text-red-600 font-bold">You went too low.</span></p></Reveal>
+            <Reveal><p>Then it's "post on Friday, send us the stats, we'll pay within 30 days." And your video ends up in their adverts for months. You were paid once.</p></Reveal>
+            <Reveal><p>Here's the truth nobody tells creators:</p></Reveal>
+            <Reveal><p className="text-lg sm:text-xl md:text-2xl font-black grad-gold">Famous is not paid. Views are not paid.</p></Reveal>
+            <Reveal><p>Somebody else decides what you earn — and you find out afterwards. The brand asks for your rate before it tells you its budget, so your guess becomes the ceiling. You say yes because you're scared they'll go to someone else.</p></Reveal>
             <Reveal>
               <p>
-                The freelancers who get paid properly aren't more talented. They stopped being a
-                creative who hopes, and became a <span className="font-bold text-amber-700">business person who creates</span>.
+                The creators who get paid properly aren't more famous. They stopped being creators
+                who hope, and became <span className="font-bold text-amber-700">business people who create</span>.
               </p>
             </Reveal>
           </div>
@@ -207,10 +207,10 @@ function PaidProperly() {
                   <h3 className="text-2xl font-black text-red-600">The Guesser</h3>
                 </div>
                 <ul className="space-y-3 text-neutral-700">
-                  <Li icon={<TrendingDown className="w-5 h-5 text-red-500" />}>Prices by feeling — a new number for every client</Li>
-                  <Li icon={<Clock className="w-5 h-5 text-red-500" />}>No deposit, no contract — sends files and waits</Li>
-                  <Li icon={<DollarSign className="w-5 h-5 text-red-500" />}>Gives away the usage for free</Li>
-                  <Li icon={<Users className="w-5 h-5 text-red-500" />}>Posts everything, gets booked by luck</Li>
+                  <Li icon={<TrendingDown className="w-5 h-5 text-red-500" />}>Prices by follower count and feelings</Li>
+                  <Li icon={<Clock className="w-5 h-5 text-red-500" />}>Says yes to the first offer — then waits to be paid</Li>
+                  <Li icon={<DollarSign className="w-5 h-5 text-red-500" />}>Lets brands use the video in their adverts for free</Li>
+                  <Li icon={<Users className="w-5 h-5 text-red-500" />}>Posts everything, waits for brands to notice</Li>
                 </ul>
               </div>
             </Reveal>
@@ -222,9 +222,9 @@ function PaidProperly() {
                 </div>
                 <ul className="space-y-3 text-neutral-700">
                   <Li icon={<Check className="w-5 h-5 text-green-500" />}>Prices from a formula — and can defend every rand</Li>
-                  <Li icon={<Check className="w-5 h-5 text-green-500" />}>50% before the shoot. Balance before the final files</Li>
-                  <Li icon={<Check className="w-5 h-5 text-green-500" />}>Charges more when the client uses it for marketing</Li>
-                  <Li icon={<Check className="w-5 h-5 text-green-500" />}>One line in the bio — the right clients book on WhatsApp</Li>
+                  <Li icon={<Check className="w-5 h-5 text-green-500" />}>Gets paid upfront by small brands, in writing by big ones</Li>
+                  <Li icon={<Check className="w-5 h-5 text-green-500" />}>Charges more when the brand puts the video in its adverts</Li>
+                  <Li icon={<Check className="w-5 h-5 text-green-500" />}>One line in the bio — the right brands know what you're for</Li>
                 </ul>
               </div>
             </Reveal>
@@ -241,10 +241,10 @@ function PaidProperly() {
               Introducing: <span className="grad-gold">The Paid Properly System</span>
             </h2>
             <p className="text-lg sm:text-xl md:text-2xl text-neutral-700 px-4">
-              7 stages from "how much do I charge?" to booked and paid upfront
+              7 stages from "what are your rates?" to booked and paid upfront
             </p>
             <p className="text-base sm:text-lg text-neutral-600 mt-4 px-4">
-              13 video lessons · 1 hour 42 minutes · watch it on your phone in one evening, use it on your next job
+              13 video lessons · 1 hour 42 minutes · watch it on your phone in one evening, use it on your next deal
             </p>
           </Reveal>
 
@@ -280,9 +280,9 @@ function PaidProperly() {
               </h3>
               <div className="grid md:grid-cols-2 gap-4 sm:gap-6">
                 <Inc icon={<BookOpen />} title="13 video lessons (1h42)">Every stage, recorded live in a real masterclass with working creatives</Inc>
-                <Inc icon={<Calculator />} title="The pricing formula">Your rate from what you need a month and the hours you can actually sell</Inc>
-                <Inc icon={<MessageCircle />} title="The deposit WhatsApp message">Copy it, save it as a quick reply, send it before your next shoot</Inc>
-                <Inc icon={<FileText />} title="Your next 7 days">One positioning line, one price list, three posts and one deposit — in a week</Inc>
+                <Inc icon={<Calculator />} title="The pricing formula">Your rate from what you need a month and the hours you can actually sell — not your follower count</Inc>
+                <Inc icon={<MessageCircle />} title="The deposit WhatsApp message">Copy it, save it as a quick reply, send it before your next deal</Inc>
+                <Inc icon={<FileText />} title="Your next 7 days">One bio line, one price list, three posts and one paid-upfront deal — in a week</Inc>
               </div>
             </div>
           </Reveal>
@@ -368,7 +368,7 @@ function PaidProperly() {
                 <span className="text-3xl sm:text-4xl md:text-5xl font-black grad-gold">{price}</span>
               </div>
               <p className="text-center text-xs sm:text-sm text-green-700 mt-3 sm:mt-4">
-                One properly priced job pays for this. Charged in rand at checkout.
+                One properly priced deal pays for this. Charged in rand at checkout.
               </p>
             </div>
           </div>
@@ -391,7 +391,7 @@ function PaidProperly() {
               <div className="space-y-3 sm:space-y-4 text-sm sm:text-base md:text-lg text-neutral-800 leading-relaxed">
                 <p>Listen. I lost an Instagram account of 780,000 followers. My ad account was terminated and two appeals were refused. I know what it costs to build on something somebody else controls.</p>
                 <p>So here's my promise:</p>
-                <p className="font-bold text-neutral-900">Watch the 13 lessons. Run your next job through the formula. Send the deposit message to one real client.</p>
+                <p className="font-bold text-neutral-900">Watch the 13 lessons. Run your next deal through the formula. Send your price and the deposit message to one real brand or client.</p>
                 <p>If you do all of that and you still don't have a price you'd actually send — email me your numbers.</p>
               </div>
               <p className="text-base sm:text-lg md:text-xl font-black text-green-700 text-center mt-4">I'll refund every cent.</p>
@@ -409,7 +409,7 @@ function PaidProperly() {
               Why {price}? <span className="grad-gold block mt-2 sm:inline sm:mt-0">(And What If You Want Me In Your Corner?)</span>
             </h2>
             <p className="text-sm sm:text-base md:text-lg text-neutral-700 mb-3 sm:mb-4 max-w-3xl mx-auto px-4">
-              Because it's less than the one job you're underpricing right now. I'd rather you start this week than save up for something bigger.
+              Because it's less than the one deal you're underpricing right now. I'd rather you start this week than save up for something bigger.
             </p>
             <p className="text-sm sm:text-base md:text-lg text-neutral-700 mb-8 max-w-3xl mx-auto px-4">
               Some people don't want to do it alone. That's fine. After checkout you can add:
@@ -427,7 +427,7 @@ function PaidProperly() {
               <div className="card-glass h-full rounded-2xl p-6">
                 <p className="text-xs font-bold uppercase tracking-wider text-amber-700">Group · $297</p>
                 <p className="mt-2 text-lg font-black">4 weeks, a small group</p>
-                <p className="mt-2 text-sm text-neutral-700">Other freelancers doing the same work, and me checking your numbers every week.</p>
+                <p className="mt-2 text-sm text-neutral-700">Other creators in the same position, and me checking your numbers every week.</p>
               </div>
             </Reveal>
           </div>
@@ -442,13 +442,13 @@ function PaidProperly() {
               The Question Isn't <span className="grad-gold block mt-2 sm:inline sm:mt-0">"Can I Afford {price}?"</span>
             </h2>
             <p className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold text-neutral-900 mb-6 sm:mb-8 px-4">
-              It's "Can I Afford Another Job At The Wrong Price?"
+              It's "Can I Afford Another Deal At The Wrong Price?"
             </p>
             <div className="space-y-2 text-sm sm:text-base md:text-lg text-neutral-700 mb-6 sm:mb-8 px-4">
-              <p className="mx-auto">You're doing the jobs anyway.</p>
+              <p className="mx-auto">You're creating anyway.</p>
               <p className="mx-auto">What if you could name your price without your voice shaking?</p>
-              <p className="mx-auto">What if the money landed before you picked up the camera?</p>
-              <p className="mx-auto">What if you were the one name people think of when they need what you do?</p>
+              <p className="mx-auto">What if the money landed before you posted?</p>
+              <p className="mx-auto">What if brands came to you because they knew exactly what you're for?</p>
             </div>
             <p className="text-base sm:text-lg md:text-xl font-bold text-neutral-900 mb-6 sm:mb-8 px-4">
               That starts with a system. And the system is {price}.
@@ -474,16 +474,16 @@ function PaidProperly() {
           <div className="space-y-4 sm:space-y-6">
             {[
               {
-                q: "I've never been paid for a job yet. Is this for me?",
-                a: "Not yet. This is for people who already get paid and want to get paid properly. Do your first paid job — even a small one — then come back. Until then, follow @nochill_god for free.",
+                q: "I've never been paid for my content yet. Is this for me?",
+                a: "Not yet. This is for creators who already get paid and want to get paid properly. Land your first paid deal or job — even a small one — then come back. Until then, follow @nochill_god for free.",
               },
               {
                 q: "I only have a few hundred followers.",
-                a: "Followers are not the price. A paid job is. The formula works on your hours, your costs, your skill and how the client uses the work — not your follower count.",
+                a: "Followers are not the price. The formula works on your hours, your costs, your skill and how the client uses the work — not your follower count.",
               },
               {
-                q: "I'm an influencer, not a photographer. Does it apply?",
-                a: "Yes. An influencer is a freelancer whose product is a post. The client-use part of the formula is where most influencers lose the most money.",
+                q: "The lessons use shoots and screenings as examples. Does it work for brand deals?",
+                a: "Yes. It was recorded with photographers, videographers and creators, so the examples are shoots — but a reel is a job like any other. Your hours, your costs, your skill and how the brand uses the video. The client-use part is where creators lose the most money.",
               },
               {
                 q: "Is it live or recorded?",

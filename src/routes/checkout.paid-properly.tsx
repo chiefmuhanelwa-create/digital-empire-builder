@@ -25,6 +25,15 @@ const MAIN = "paid-properly";
 
 const BUMPS = [
   {
+    slug: "first-brand-deal-script",
+    tag: "FOR CREATORS",
+    title: "YES! Add Your First Brand Deal Script",
+    body: "4 fill-in scripts that turn one clear message into your first paid brand deal — no big following required.",
+    points: ["4 fill-in scripts", "For when brands engage but nothing pays"],
+    note: "(pairs with lesson 11)",
+    tone: { box: "from-blue-500/10 to-purple-500/10 border-blue-500/30", chip: "bg-blue-500/20 border-blue-500/40 text-blue-700", check: "border-blue-500 accent-blue-500", line: "text-blue-700" },
+  },
+  {
     slug: "influencers-code-ebook",
     tag: "MY FIRST BOOK",
     title: `YES! Add "The Influencer's Code" eBook`,
@@ -41,15 +50,6 @@ const BUMPS = [
     points: ["What's taxable", "What you can deduct", "How provisional tax actually works for this income"],
     note: "(pairs with the deposit rule)",
     tone: { box: "from-yellow-500/10 to-orange-500/10 border-yellow-500/30", chip: "bg-yellow-500/20 border-yellow-500/40 text-amber-700", check: "border-yellow-500 accent-yellow-500", line: "text-amber-700" },
-  },
-  {
-    slug: "first-brand-deal-script",
-    tag: "FOR INFLUENCERS",
-    title: "YES! Add Your First Brand Deal Script",
-    body: "4 fill-in scripts that turn one clear message into your first paid brand deal — no big following required.",
-    points: ["4 fill-in scripts", "For when brands engage but nothing pays"],
-    note: "(pairs with lesson 11)",
-    tone: { box: "from-blue-500/10 to-purple-500/10 border-blue-500/30", chip: "bg-blue-500/20 border-blue-500/40 text-blue-700", check: "border-blue-500 accent-blue-500", line: "text-blue-700" },
   },
 ] as const;
 
