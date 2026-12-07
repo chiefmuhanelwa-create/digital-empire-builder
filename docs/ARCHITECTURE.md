@@ -485,6 +485,10 @@ checkout, if `reusable`), no redirect needed.
 > (one-click) → $92 4-week group → $499 Accelerator 🔒. Shown in USD to everyone (the
 > funnel serves Africa, not only SA); Paystack charges R399 / R499 / R1,500 / R9,000
 > (migration `20261207120000`).
+> **Payments:** every Paid Properly order goes through Stripe in USD (`stripe = true` in
+> `checkout.paid-properly.tsx`). **Routing:** `contentpreneur.africa/` and `/about*` now belong to
+> this Worker (moved from contentpreneur-africa-site, whose Next.js 15.5 build OpenNext refuses to
+> rebuild); `retiredFunnelRedirect` sends both to /paid-properly.
 > `server.ts` `retiredFunnelRedirect` 302s /starterkit, /foundation, /accelerator,
 > /creator-bundle, /rented and /checkout/foundation to /paid-properly on both domains;
 > the Next.js site 302s / and /about there (`contentpreneur-africa-site/next.config.mjs`).

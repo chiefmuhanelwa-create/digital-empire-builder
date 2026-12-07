@@ -1884,3 +1884,14 @@ argument for `nochill-claim-check` existing.
 - **Retired pages are redirected in `server.ts`, not deleted.** Their files stay; member
   workspaces (/dashboard, /learn) are untouched so past buyers keep access.
 - Status: tsc + build clean. NOT deployed (awaiting founder go).
+
+- **Live 2026-12-07.** The Paid Properly products and curriculum had never been created in the live
+  database — the R18 migration was never applied, so founder-run SQL updated zero rows. Applied with
+  `npx supabase db query --remote --yes -f <file>` (the CLI is linked; `db push` is unsafe here because
+  ~20 older migrations are recorded locally but not remotely). Workbook uploaded with
+  `supabase storage cp ... --experimental`.
+- **The homepage could not be redeployed from the Next.js site:** OpenNext refuses Next 15.5.22 as
+  unsupported. Moved `/` and `/about` to this Worker instead and redeployed the Next site from its
+  existing build with only `/_next/*`. Upgrade that site before it is needed again.
+- **Live check:** 28/28 (redirects, $24 price, banned-figure scan, bumps, member-area login wall, and a
+  real hand-off to Stripe Checkout at $24.00). Not tested: a completed payment — needs a real card.

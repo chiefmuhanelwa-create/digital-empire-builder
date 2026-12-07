@@ -33,6 +33,10 @@
     // below, and checkout builds its return URL from the request host, so the buyer
     // never leaves this domain.
     { "pattern": "contentpreneur.africa/paid-properly*", "zone_name": "contentpreneur.africa" },
+    // 2026-12-07: the homepage and /about moved here from contentpreneur-africa-site.
+    // server.ts sends both to /paid-properly — the one funnel on this domain.
+    { "pattern": "contentpreneur.africa/", "zone_name": "contentpreneur.africa" },
+    { "pattern": "contentpreneur.africa/about*", "zone_name": "contentpreneur.africa" },
     // Phase 3, 2026-08-18 — THE MEMBER WORKSPACE MOVES HERE. Founder ruling:
     // the Foundation Kit workspace lives under contentpreneur.africa, not
     // chkplt.com. Before this, /foundation sold on this domain but

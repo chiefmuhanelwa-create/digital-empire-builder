@@ -120,7 +120,12 @@ const RETIRED_FUNNEL_PATHS = [
 
 function retiredFunnelRedirect(request: Request): Response | null {
   if (request.method !== "GET" && request.method !== "HEAD") return null;
-  const { pathname } = new URL(request.url);
+  const { hostname, pathname } = new URL(request.url);
+  // contentpreneur.africa's homepage and /about open the funnel. chkplt.com keeps its own
+  // storefront homepage, so this only applies on the member domain.
+  if (hostname === MEMBER_DOMAIN && (pathname === "/" || pathname === "/about" || pathname.startsWith("/about/"))) {
+    return Response.redirect(FUNNEL_URL, 302);
+  }
   const retired = RETIRED_FUNNEL_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
   return retired ? Response.redirect(FUNNEL_URL, 302) : null;
 }
