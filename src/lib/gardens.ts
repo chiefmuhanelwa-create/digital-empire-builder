@@ -93,6 +93,7 @@ export const USD_DISPLAY: Record<string, number> = {
   "paid-properly": 2400,                  // R399 entry course
   "paid-properly-1on1": 3100,             // R499 one-click 1:1 call after checkout
   "paid-properly-group": 9200,            // R1,500 4-week group, includes the course
+  "contentpreneur-ebook": 1200,           // $12 order bump — the book as a PDF (R199 on Paystack)
   "contentpreneur-done-with-you": 199700, // $1,997 top tier, application only (R32,571.07)
   "creator-swipe-vault": 1700,            // $17 order bump (charged R274.28 — verified live 2026-08-25)
   "asset-accelerator": 19700,             // $197 1-click upsell (charged R3,178.46 — verified live 2026-08-25)

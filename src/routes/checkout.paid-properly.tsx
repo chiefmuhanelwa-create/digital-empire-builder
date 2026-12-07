@@ -25,6 +25,18 @@ const MAIN = "paid-properly";
 
 const BUMPS = [
   {
+    // Sales Mind Tool 18 · Magnify: the course is one stage of the system; the book is
+    // the whole map behind it, at half the course price.
+    slug: "contentpreneur-ebook",
+    tag: "MY NEW BOOK",
+    title: "YES! Add my book — Contentpreneur: From Memes to Millions",
+    body: "The whole system the course comes from, in one place — from a campus bathroom to a business that pays me. PAIDS, DARES and the content engine, with the receipts.",
+    points: ["328 pages · eBook (PDF)", "Instant download — read it on your phone tonight"],
+    note: "(the full map behind the 7 stages)",
+    image: "/paid-properly/book-cover.jpg",
+    tone: { box: "from-amber-500/10 to-yellow-500/10 border-amber-500/40", chip: "bg-amber-500/20 border-amber-500/40 text-amber-800", check: "border-amber-500 accent-amber-500", line: "text-amber-700" },
+  },
+  {
     slug: "first-brand-deal-script",
     tag: "FOR CREATORS",
     title: "YES! Add Your First Brand Deal Script",
@@ -190,6 +202,10 @@ function PaidProperlyCheckout() {
                   <label className="flex items-start gap-3 sm:gap-4 cursor-pointer">
                     <input type="checkbox" checked={!!picked[b.slug]} onChange={(e) => setPicked((p) => ({ ...p, [b.slug]: e.target.checked }))}
                       className={`w-5 h-5 sm:w-6 sm:h-6 mt-1 rounded border-2 ${b.tone.check} cursor-pointer flex-shrink-0`} />
+                    {"image" in b && (
+                      <img src={b.image} alt="" width={80} height={121} loading="lazy"
+                        className="w-16 sm:w-20 rounded-md shadow-lg flex-shrink-0" />
+                    )}
                     <div className="flex-1 min-w-0">
                       <div className="flex flex-col sm:flex-row sm:items-center gap-2 mb-2">
                         <span className={`px-2 py-1 border rounded text-xs font-bold w-fit ${b.tone.chip}`}>{b.tag}</span>
