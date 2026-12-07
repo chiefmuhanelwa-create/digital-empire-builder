@@ -46,7 +46,7 @@ const GROUP = "paid-properly-group";
 const ACCELERATOR = "contentpreneur-90day-cohort";
 const LADDER_SLUGS = [CALL, GROUP, ACCELERATOR] as const;
 const HERO_VIDEO =
-  "https://customer-esnxfwirm3atddsc.cloudflarestream.com/9caeb8a48db7ab98c1a4c4883c858f6b/iframe?preload=metadata";
+  "https://customer-esnxfwirm3atddsc.cloudflarestream.com/f9ad3ccf291c6d6d40fd4faddc33e85c/iframe?preload=metadata";
 
 export const Route = createFileRoute("/paid-properly")({
   head: () => ({
@@ -167,33 +167,34 @@ function PaidProperly() {
       {/* Hero, in Sales Mind order: Feeler first (Tool 16 hook + Tool 22 reality check, in
           the second person), then Taste It (Tool 48: the video, inside the first phone
           screen), then the Thinker (promise, receipt, price, one CTA). */}
-      <section className="pt-20 pb-14 sm:pt-32 sm:pb-24 relative overflow-hidden">
+      <section className="pt-[76px] pb-14 sm:pt-32 sm:pb-24 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-amber-50 via-white to-[#FAFAF7]" />
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-10">
-            <p className="text-[11px] sm:text-sm font-bold uppercase tracking-[0.18em] text-amber-700 mb-2 sm:mb-4">
-              For creators already getting paid — just not properly
+            <p className="text-[11px] sm:text-sm font-bold uppercase tracking-[0.14em] text-amber-700 mb-1 sm:mb-4">
+              For creators already getting paid
             </p>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.05] sm:leading-tight">
               Famous Is <span className="grad-gold">Not Paid.</span>
             </h1>
-            <p className="mt-2 sm:mt-4 text-base sm:text-xl md:text-2xl font-bold text-neutral-700 max-w-3xl mx-auto">
+            <p className="mt-1 sm:mt-4 text-base sm:text-xl md:text-2xl font-bold leading-snug text-neutral-700 max-w-3xl mx-auto">
               A brand asked your rate. You guessed. They said yes too fast.
             </p>
 
-            <p className="mt-4 mb-2 inline-flex items-center gap-2 rounded-full bg-neutral-900 px-4 py-2 text-xs sm:text-sm font-bold text-white">
+            <p className="mt-2 mb-2 inline-flex items-center gap-2 rounded-full bg-neutral-900 px-4 py-2 text-xs sm:text-sm font-bold text-white">
               <Play className="w-4 h-4 fill-current text-yellow-400" />
               Tap play · turn your sound on
               <Volume2 className="w-4 h-4 text-yellow-400" />
-              · 85 sec
+              · 54 sec
             </p>
 
             <div className="relative max-w-3xl mx-auto mb-10">
-              {/* Tool 48 · Taste It — 85 seconds cut from lesson 11: the pricing rule. */}
+              {/* Tool 48 · Taste It — 54 seconds from lesson 4: his face in the corner while he works
+                  the personal-brand formula out by hand on the slide. */}
               <div className="relative w-full overflow-hidden rounded-3xl shadow-2xl border border-neutral-200 bg-black aspect-[1920/1342]">
                 <iframe
                   src={HERO_VIDEO}
-                  title="The NoChill pricing rule — 85 seconds from lesson 11"
+                  title="Mindset × Skillset × Toolset — 54 seconds from lesson 4"
                   className="absolute inset-0 h-full w-full border-0"
                   allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen"
                   allowFullScreen
@@ -201,8 +202,17 @@ function PaidProperly() {
                 />
               </div>
               <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white border border-yellow-500/40 px-4 py-1.5 text-xs sm:text-sm font-bold text-amber-700">
-                The pricing rule · from lesson 11
+                One zero kills the whole brand · lesson 4
               </span>
+            </div>
+
+            {/* The call to action sits straight under the video, inside the first phone
+                screen — Tool 47 rung 7: one link, one action, one decision. */}
+            <div className="-mt-3 mb-10">
+              <BuyButton price={price} label={`Get The Full System — ${price}`} />
+              <p className="mt-2 text-xs sm:text-sm text-neutral-600">
+                Instant access · paid once · do-the-work refund
+              </p>
             </div>
 
             <Reveal>
@@ -212,12 +222,11 @@ function PaidProperly() {
               <p className="mt-2 text-base sm:text-lg text-neutral-600 max-w-3xl mx-auto">
                 Without more followers, begging brands, or waiting to go viral.
               </p>
-              <p className="mt-5 text-base sm:text-lg text-neutral-600 max-w-3xl mx-auto mb-8 px-2">
+              <p className="mt-5 text-base sm:text-lg text-neutral-600 max-w-3xl mx-auto px-2">
                 My first brand deal paid R350. I guessed that number. This is the 13-lesson system I
                 wish someone had handed me — one formula for your price, one rule for getting paid,
                 one path from a post to a booking. <span className="font-bold text-amber-700">{price}</span>, once.
               </p>
-              <BuyButton price={price} label={`Get The Paid Properly System For ${price}`} />
             </Reveal>
           </div>
         </div>
@@ -288,6 +297,80 @@ function PaidProperly() {
               </div>
             </Reveal>
           </div>
+        </div>
+      </section>
+
+      {/* Seen · understood · helped — on the three things they want and rarely say out loud:
+          freedom from fear, status, affiliation. Each card names the feeling (seen), the
+          cause (understood), then what changes (helped) and ends on hope. Tools 5–7 ABI,
+          Tool 14 In Their Shoes, Tool 22 Reality Check, Tool 39 Access the Feeler. Their
+          words are paraphrased from the audience banks, never quoted as testimonials. */}
+      <section className="py-16 sm:py-24 relative">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <Reveal className="text-center mb-10 sm:mb-14">
+            <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-amber-700 mb-3">
+              I see you. I've been you.
+            </p>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black leading-tight px-4">
+              You're Not Lazy. You're Not Too Small. <span className="grad-gold block mt-2">You're Unprotected.</span>
+            </h2>
+            <p className="mt-4 text-base sm:text-lg text-neutral-700 max-w-3xl mx-auto px-4">
+              Every creator I talk to wants the same three things. Most never say them out loud.
+            </p>
+          </Reveal>
+          <div className="grid md:grid-cols-3 gap-5 sm:gap-6">
+            {[
+              {
+                n: "1",
+                want: "Freedom from fear",
+                feel: "You freeze when a brand asks your rate. You check your bank app after every post. Tax season scares you. One switched-off account and it's all gone. And under all of it: can this ever feed your family?",
+                why: "Nobody gave you a number, a rule or a reserve. So every deal feels like a gamble.",
+                hope: "A price you can say without your voice shaking. A deposit before you post. A slice put aside the day the money lands, so SARS is a plan, not a shock.",
+              },
+              {
+                n: "2",
+                want: "To be taken seriously",
+                feel: "Brands treat you like a favour, not a supplier. They send freebies instead of money. And at home: “So when does this content thing start paying?”",
+                why: "You show up as a creator who hopes. Business people show up with a price list.",
+                hope: "One line in your bio, one price list, one booking message. You look like a business before you say a word, and you get treated like one. That's what changed for me: HUMANZ named me one of South Africa's Top 20 Creators Worth Following 2026, after I stopped guessing.",
+              },
+              {
+                n: "3",
+                want: "Not to do this alone",
+                feel: "You're figuring it out alone in your bedroom. Every course was built for Americans with dollar ad rates. When it goes wrong, there's nobody to phone.",
+                why: "Creators here don't share their real numbers. So everyone guesses, alone.",
+                hope: "A system built in Africa — rands, WhatsApp, local brands — recorded live with working creatives. And when you're ready, a small group where I check your numbers every week.",
+              },
+            ].map((c, i) => (
+              <Reveal key={c.n} delay={i * 100}>
+                <div className="card-glass h-full rounded-2xl sm:rounded-3xl p-6 sm:p-7 flex flex-col">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-yellow-500 to-orange-500 flex items-center justify-center flex-shrink-0">
+                      <span className="text-black font-black">{c.n}</span>
+                    </div>
+                    <h3 className="text-lg sm:text-xl font-black leading-tight">You want {c.want.charAt(0).toLowerCase() + c.want.slice(1)}</h3>
+                  </div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-red-600">What it feels like</p>
+                  <p className="mt-1 text-sm sm:text-base text-neutral-800">{c.feel}</p>
+                  <p className="mt-4 text-xs font-bold uppercase tracking-wider text-neutral-500">Why it happens</p>
+                  <p className="mt-1 text-sm sm:text-base text-neutral-700">{c.why}</p>
+                  <p className="mt-4 text-xs font-bold uppercase tracking-wider text-green-700">What changes</p>
+                  <p className="mt-1 text-sm sm:text-base font-semibold text-neutral-900 flex-1">{c.hope}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+          <Reveal>
+            <div className="mt-10 text-center px-4">
+              <p className="text-lg sm:text-2xl font-black text-neutral-900">
+                You want to be seen. Understood. Helped. <span className="grad-gold">It's not too late.</span>
+              </p>
+              <p className="mt-2 text-base sm:text-lg text-neutral-700">Start with your phone. Start with your next deal.</p>
+              <div className="mt-6">
+                <BuyButton price={price} label={`Start Today — ${price}`} />
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -699,9 +782,10 @@ function PaidProperly() {
             </p>
             <div className="space-y-2 text-sm sm:text-base md:text-lg text-neutral-700 mb-6 sm:mb-8 px-4">
               <p className="mx-auto">You're creating anyway.</p>
-              <p className="mx-auto">What if you could name your price without your voice shaking?</p>
-              <p className="mx-auto">What if the money landed before you posted?</p>
-              <p className="mx-auto">What if brands came to you because they knew exactly what you're for?</p>
+              {/* Hope, on the same three drivers: fear, status, affiliation. */}
+              <p className="mx-auto">What if you could name your price without your voice shaking — and the money landed before you posted?</p>
+              <p className="mx-auto">What if brands treated you like a business, because you showed up like one?</p>
+              <p className="mx-auto">What if you didn't have to figure this out alone?</p>
             </div>
             <p className="text-base sm:text-lg md:text-xl font-bold text-neutral-900 mb-3 px-4">
               That starts with a system. And the system is {price}.
