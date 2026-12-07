@@ -33,15 +33,8 @@ const BUMPS = [
     note: "(pairs with lesson 11)",
     tone: { box: "from-blue-500/10 to-purple-500/10 border-blue-500/30", chip: "bg-blue-500/20 border-blue-500/40 text-blue-700", check: "border-blue-500 accent-blue-500", line: "text-blue-700" },
   },
-  {
-    slug: "influencers-code-ebook",
-    tag: "MY FIRST BOOK",
-    title: `YES! Add "The Influencer's Code" eBook`,
-    body: "Crack the code of personal branding. My first book — the playbook I wrote before this course existed.",
-    points: ["Personal branding from the ground up", "Read it alongside the 7 stages"],
-    note: "(instant eBook download)",
-    tone: { box: "from-green-500/10 to-emerald-500/10 border-green-500/30", chip: "bg-green-500/20 border-green-500/40 text-green-700", check: "border-green-500 accent-green-500", line: "text-green-700" },
-  },
+  // influencers-code-ebook removed 2026-12-07: its live description claims "R600K+/year",
+  // against R453,710.37 bank-confirmed lifetime. Do not re-add until that copy is fixed.
   {
     slug: "sars-creator-income",
     tag: "KEEP WHAT YOU EARN",
@@ -157,7 +150,7 @@ function PaidProperlyCheckout() {
                     <li>• Your 7-day action plan</li>
                   </ul>
                 </div>
-                <span className="font-bold text-amber-700">{label(MAIN, "$47")}</span>
+                <span className="font-bold text-amber-700">{label(MAIN, "")}</span>
               </div>
               {bumps.filter((b) => picked[b.slug]).map((b) => (
                 <div key={b.slug} className="flex justify-between items-start gap-4 py-3 border-b border-neutral-200">
@@ -238,7 +231,7 @@ function PaidProperlyCheckout() {
               <div className="bg-gradient-to-br from-white to-neutral-50 border border-neutral-200 rounded-2xl p-6">
                 <h3 className="text-xl font-black mb-4">Order Summary</h3>
                 <div className="space-y-3 mb-6">
-                  <div className="flex justify-between items-center gap-3"><span>The Paid Properly System</span><span className="font-bold">{label(MAIN, "$47")}</span></div>
+                  <div className="flex justify-between items-center gap-3"><span>The Paid Properly System</span><span className="font-bold">{label(MAIN, "")}</span></div>
                   {bumps.filter((b) => picked[b.slug]).map((b) => (
                     <div key={b.slug} className={`flex justify-between items-center gap-3 ${b.tone.line}`}>
                       <span>{bySlug.get(b.slug)?.title}</span><span className="font-bold">{label(b.slug, "")}</span>

@@ -480,6 +480,15 @@ checkout, if `reusable`), no redirect needed.
 
 ## 9. Pricing & Currency
 
+> **2026-12-07 — one funnel, fair prices, USD display.** Paid Properly is the only funnel
+> on contentpreneur.africa. Ladder: free calculators → $24 course → $31 1:1 call
+> (one-click) → $92 4-week group → $499 Accelerator 🔒. Shown in USD to everyone (the
+> funnel serves Africa, not only SA); Paystack charges R399 / R499 / R1,500 / R9,000
+> (migration `20261207120000`).
+> `server.ts` `retiredFunnelRedirect` 302s /starterkit, /foundation, /accelerator,
+> /creator-bundle, /rented and /checkout/foundation to /paid-properly on both domains;
+> the Next.js site 302s / and /about there (`contentpreneur-africa-site/next.config.mjs`).
+
 - Every ZAR product's `price_cents` IS what Paystack actually charges.
 - `USD_DISPLAY` (`src/lib/gardens.ts`) is a marketing-price override map: for listed
   slugs, the international/USD price shown is fixed, and the daily `sync-fx` cron

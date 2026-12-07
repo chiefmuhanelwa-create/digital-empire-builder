@@ -103,10 +103,32 @@ function memberDomainRedirect(request: Request): Response | null {
   return Response.redirect(url.toString(), 301);
 }
 
+// 2026-12-07 founder instruction: Paid Properly is the ONLY funnel on
+// contentpreneur.africa — "get rid of the old one". The old sales pages were written
+// for the retired Called Expert customer and quote retired prices. Their files stay in
+// the repo; the URLs send people to the one funnel. 302 so this stays reversible.
+// Member workspaces, /learn and /dashboard are untouched, so past buyers keep access.
+const FUNNEL_URL = `https://${MEMBER_DOMAIN}/paid-properly`;
+const RETIRED_FUNNEL_PATHS = [
+  "/starterkit",
+  "/foundation",
+  "/accelerator",
+  "/creator-bundle",
+  "/rented",
+  "/checkout/foundation",
+] as const;
+
+function retiredFunnelRedirect(request: Request): Response | null {
+  if (request.method !== "GET" && request.method !== "HEAD") return null;
+  const { pathname } = new URL(request.url);
+  const retired = RETIRED_FUNNEL_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+  return retired ? Response.redirect(FUNNEL_URL, 302) : null;
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
-      const redirect = memberDomainRedirect(request);
+      const redirect = memberDomainRedirect(request) ?? retiredFunnelRedirect(request);
       if (redirect) return redirect;
 
       const handler = await getServerEntry();

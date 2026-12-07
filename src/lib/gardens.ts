@@ -86,11 +86,13 @@ export const USD_DISPLAY: Record<string, number> = {
   // be set to R9,000 separately — see D-81.
   "contentpreneur-90day-cohort": 49900,   // $499 / R9,000 🔒
   "contentpreneur-vip-tier": 299700,      // $2,997 — RETIRED by R18 (2026-11-28); archived in 20261128120000
-  // R18 (DECISIONS.md 2026-11-28) — the Paid Properly ladder. ZAR side lives in
-  // products.price_cents (migration 20261128120000, derived at 16.31). Deploy both together.
-  "paid-properly": 4700,                  // $47 entry course (R766.57)
-  "paid-properly-1on1": 5000,             // $50 one-click upgrade → the $97 tier (R815.50)
-  "paid-properly-group": 29700,           // $297 4-week group (R4,844.07)
+  // 2026-12-07 founder instruction: one funnel on contentpreneur.africa, priced fair for
+  // creators who are already earning, shown in USD because it serves Africa, not only SA.
+  // Paystack charges the ZAR in migration 20261207120000 (inside the ruled R15 bands and
+  // 🔒 R9,000); the USD here is that ÷ 16.31, rounded. Deploy both together.
+  "paid-properly": 2400,                  // R399 entry course
+  "paid-properly-1on1": 3100,             // R499 one-click 1:1 call after checkout
+  "paid-properly-group": 9200,            // R1,500 4-week group, includes the course
   "contentpreneur-done-with-you": 199700, // $1,997 top tier, application only (R32,571.07)
   "creator-swipe-vault": 1700,            // $17 order bump (charged R274.28 — verified live 2026-08-25)
   "asset-accelerator": 19700,             // $197 1-click upsell (charged R3,178.46 — verified live 2026-08-25)

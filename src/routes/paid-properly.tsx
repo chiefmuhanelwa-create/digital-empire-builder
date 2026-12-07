@@ -39,6 +39,10 @@ import {
 
 const SLUG = "paid-properly";
 const CHECKOUT = "/checkout/paid-properly";
+const CALL = "paid-properly-1on1";
+const GROUP = "paid-properly-group";
+const ACCELERATOR = "contentpreneur-90day-cohort";
+const LADDER_SLUGS = [CALL, GROUP, ACCELERATOR] as const;
 
 export const Route = createFileRoute("/paid-properly")({
   head: () => ({
@@ -111,10 +115,28 @@ function PaidProperly() {
       return data;
     },
   });
-  // "$47" is the SSR fallback only; display and charge both come from USD_DISPLAY.
+  // No hardcoded fallback (CLAUDE.md rule 7): the price renders once the row loads.
   const price = product
     ? formatPrice(product.price_cents, product.currency, product.is_free, product.slug, country)
-    : "$47";
+    : "";
+
+  // The ladder's other rungs. Draft rows are invisible to the public client, so a rung
+  // that is not published yet shows "Opening soon" instead of a price.
+  const { data: rungs } = useQuery({
+    queryKey: ["products", ...LADDER_SLUGS],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("products")
+        .select("slug,price_cents,currency,is_free")
+        .in("slug", [...LADDER_SLUGS]);
+      if (error) throw error;
+      return data;
+    },
+  });
+  const rungPrice = (slug: string) => {
+    const r = rungs?.find((x) => x.slug === slug);
+    return r ? formatPrice(r.price_cents, r.currency, r.is_free, r.slug, country) : null;
+  };
 
   return (
     <div className="funnel pp-light bg-[#FAFAF7] text-neutral-900 min-h-screen">
@@ -205,6 +227,12 @@ function PaidProperly() {
                 who hope, and became <span className="font-bold text-amber-700">business people who create</span>.
               </p>
             </Reveal>
+            {/* Tool 4 · The Pen — a question the reader has to answer in their head. */}
+            <Reveal>
+              <p className="text-xl sm:text-2xl font-bold text-neutral-900">
+                So be honest. What did you charge for your last job — and how did you get to that number?
+              </p>
+            </Reveal>
           </div>
 
           {/* Comparison Graphic */}
@@ -238,6 +266,87 @@ function PaidProperly() {
               </div>
             </Reveal>
           </div>
+        </div>
+      </section>
+
+      {/* Tool 48 · Taste It — teach one piece fully, free. Tool 15 · Logos. Tool 24 ·
+          Input → Process → Output. The numbers are the worked example from lesson 11,
+          labelled as an example — never a claim about anyone's income. */}
+      <section className="py-16 sm:py-24 relative">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <Reveal className="text-center mb-10">
+            <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-amber-700 mb-3">
+              Free, right now · from lesson 11
+            </p>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black mb-4 leading-tight px-4">
+              Price One Job. <span className="grad-gold">Before You Buy Anything.</span>
+            </h2>
+            <p className="text-base sm:text-lg text-neutral-700 px-4">
+              Take your last job. Run it through these four parts. One at a time.
+            </p>
+          </Reveal>
+          <div className="space-y-4">
+            {[
+              {
+                n: "1",
+                h: "Your rate",
+                b: "That's what one hour of your work costs. Take what you need in a month and divide it by the hours a client can actually book.",
+                ex: "R5,000 a month ÷ 20 hours = R250 an hour",
+              },
+              {
+                n: "2",
+                h: "Time and costs",
+                b: "Time is every hour the job takes — shoot, travel, edit, admin. Costs is what the job costs you — transport, data, food.",
+                ex: "6 hours × R250 = R1,500, plus R500 costs = R2,000",
+              },
+              {
+                n: "3",
+                h: "Your skill",
+                b: "Starting is × 1. Growing — solid work, on time, reviews — is × 1.25. Proven — repeat clients, known for one thing — is × 1.5.",
+                ex: "Growing: R2,000 × 1.25 = R2,500",
+              },
+              {
+                n: "4",
+                h: "Client use",
+                b: "This is where creators lose the most. Personal use is × 1. When the brand uses it to sell, × 1.25. When the brand puts your video in its own adverts, × 1.5.",
+                ex: "In their adverts: R2,500 × 1.5 = R3,750",
+              },
+            ].map((s, i) => (
+              <Reveal key={s.n} delay={i * 80}>
+                <div className="card-glass rounded-2xl p-5 sm:p-6 flex gap-4">
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-yellow-500 to-orange-500 flex items-center justify-center flex-shrink-0">
+                    <span className="text-black font-black">{s.n}</span>
+                  </div>
+                  <div>
+                    <h3 className="text-lg sm:text-xl font-black">{s.h}</h3>
+                    <p className="mt-1 text-sm sm:text-base text-neutral-700">{s.b}</p>
+                    <p className="mt-2 text-sm sm:text-base font-bold text-amber-700">Example: {s.ex}</p>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+          <Reveal>
+            <div className="mt-8 text-center space-y-3 px-4">
+              <p className="text-lg sm:text-xl font-bold text-neutral-900">
+                Now put that next to what you charged last time.
+              </p>
+              <p className="text-base sm:text-lg text-neutral-700">
+                Same job. Same hours. The difference isn't your followers. It's the method.
+              </p>
+              <p className="text-2xl sm:text-3xl font-black grad-gold">Guess. Price. Paid.</p>
+              <a
+                href="https://chkplt.com/price-it"
+                className="inline-flex items-center gap-2 mt-2 rounded-full border-2 border-neutral-900 px-6 py-3 text-sm sm:text-base font-black text-neutral-900 min-h-[48px]"
+                style={{ textDecoration: "none" }}
+              >
+                <Calculator className="w-5 h-5" /> Do it in the free calculator
+              </a>
+              <p className="text-sm text-neutral-600">
+                The course gives you the rest: how to say the number, the deposit rule, and the message to send.
+              </p>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -292,9 +401,47 @@ function PaidProperly() {
                 <Inc icon={<Calculator />} title="The pricing formula">Your rate from what you need a month and the hours you can actually sell — not your follower count</Inc>
                 <Inc icon={<MessageCircle />} title="The deposit WhatsApp message">Copy it, save it as a quick reply, send it before your next deal</Inc>
                 <Inc icon={<FileText />} title="Your next 7 days">One bio line, one price list, three posts and one paid-upfront deal — in a week</Inc>
+                <Inc icon={<FileText />} title="The Paid Properly Workbook">21 pages you fill in on your phone or print — your SWOT, your bio, your price list and your booking message, stage by stage</Inc>
               </div>
             </div>
           </Reveal>
+        </div>
+      </section>
+
+      {/* Tool 23 · What You're Not, Tool 26 · The Metaphor, Ladder rung 4 — "this is
+          for someone like me". */}
+      <section className="py-16 sm:py-20 relative">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <Reveal className="text-center mb-10">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black mb-4 leading-tight px-4">
+              What This <span className="text-red-600">Isn't</span> — And What It Is
+            </h2>
+            <p className="text-base sm:text-lg text-neutral-700 max-w-3xl mx-auto px-4">
+              Followers are rented land. You farm it every day, and the platform keeps the harvest.
+              A price, a deposit and your own list are land you own.
+            </p>
+          </Reveal>
+          <div className="grid gap-3">
+            {[
+              ["A course on going viral", "A price for the audience you already have"],
+              ["Built for American creators and dollar ad rates", "Built in Africa — rands, WhatsApp, local brands, SARS"],
+              ["Motivation that feels good on Sunday night", "A formula, a message to send, and a 7-day plan"],
+              ["For beginners chasing their first likes", "For creators already getting paid — just not properly"],
+            ].map(([not, is], i) => (
+              <Reveal key={not} delay={i * 60}>
+                <div className="grid sm:grid-cols-2 gap-2 sm:gap-4">
+                  <div className="flex items-start gap-3 rounded-xl bg-red-500/5 border border-red-500/20 p-4">
+                    <X className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-sm sm:text-base text-neutral-700">Not {not.charAt(0).toLowerCase() + not.slice(1)}</span>
+                  </div>
+                  <div className="flex items-start gap-3 rounded-xl bg-green-500/5 border border-green-500/20 p-4">
+                    <Check className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-sm sm:text-base font-bold text-neutral-900">{is}</span>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -399,6 +546,7 @@ function PaidProperly() {
                 "The deposit rule + the WhatsApp message to send",
                 "The post-to-booking WhatsApp system",
                 "Your 7-day action plan",
+                "The Paid Properly Workbook — 21 fill-in pages",
                 "Lifetime access, on any phone",
               ].map((item) => (
                 <div key={item} className="flex justify-between items-center pb-3 sm:pb-4 border-b border-neutral-200 gap-2">
@@ -446,35 +594,73 @@ function PaidProperly() {
         </div>
       </section>
 
-      {/* Why the price — and the ladder (affiliation, honestly offered) */}
-      <section className="py-16 relative">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* What each price gets you — the one ladder on contentpreneur.africa.
+          Every value line is a receipt from the verified table, never a promise. */}
+      <section id="access" className="py-16 relative scroll-mt-24">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal className="text-center">
             <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-black mb-4 sm:mb-6 leading-tight px-4">
-              Why {price}? <span className="grad-gold block mt-2 sm:inline sm:mt-0">(And What If You Want Me In Your Corner?)</span>
+              What Each Price <span className="grad-gold">Gets You</span>
             </h2>
-            <p className="text-sm sm:text-base md:text-lg text-neutral-700 mb-3 sm:mb-4 max-w-3xl mx-auto px-4">
-              Because it's less than the one deal you're underpricing right now. I'd rather you start this week than save up for something bigger.
-            </p>
             <p className="text-sm sm:text-base md:text-lg text-neutral-700 mb-8 max-w-3xl mx-auto px-4">
-              Some people don't want to do it alone. That's fine. After checkout you can add:
+              Start where you are. Every step costs less than the deal it fixes.
             </p>
           </Reveal>
-          <div className="grid sm:grid-cols-2 gap-4">
-            <Reveal>
-              <div className="card-glass h-full rounded-2xl p-6">
-                <p className="text-xs font-bold uppercase tracking-wider text-amber-700">Upgrade · $97 total</p>
-                <p className="mt-2 text-lg font-black">A 1:1 call with me</p>
-                <p className="mt-2 text-sm text-neutral-700">Bring your price, your line and your 7-day plan. We fix them together.</p>
-              </div>
-            </Reveal>
-            <Reveal delay={100}>
-              <div className="card-glass h-full rounded-2xl p-6">
-                <p className="text-xs font-bold uppercase tracking-wider text-amber-700">Group · $297</p>
-                <p className="mt-2 text-lg font-black">4 weeks, a small group</p>
-                <p className="mt-2 text-sm text-neutral-700">Other creators in the same position, and me checking your numbers every week.</p>
-              </div>
-            </Reveal>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <Rung
+              step="Free"
+              price="Free"
+              title="Find your number"
+              gets={[
+                "The rate card calculator",
+                "The SARS reserve calculator",
+                "Lesson 1 of the course",
+              ]}
+              why="Know what to charge before you spend a rand."
+              cta={{ href: "https://chkplt.com/rate-card", label: "Open the calculator" }}
+            />
+            <Rung
+              step="Start here"
+              price={price}
+              title="The Paid Properly System"
+              gets={[
+                "13 lessons, 1 hour 42 — yours to keep",
+                "The pricing formula",
+                "The deposit message to send",
+                "Your next 7 days, planned",
+              ]}
+              extra={rungPrice(CALL) ? `Add a 1:1 call with me after checkout: ${rungPrice(CALL)}` : undefined}
+              why="My first deal paid R350. The second paid R750, the same month. I wasn't worth more. I guessed higher."
+              cta={{ to: CHECKOUT, label: `Get it — ${price}` }}
+              featured
+            />
+            <Rung
+              step="Do it with me"
+              price={rungPrice(GROUP)}
+              title="4-week group"
+              gets={[
+                "Everything in the System",
+                "4 live calls with me",
+                "Your prices checked every week",
+                "What to charge when a brand puts your video in its own adverts",
+                "What to set aside for SARS from every payment",
+              ]}
+              why="I quoted R15,000 for years. One job, I priced the work instead of guessing: R45,000."
+            />
+            <Rung
+              step="Own it"
+              price={rungPrice(ACCELERATOR)}
+              title="The Accelerator — 90 days"
+              gets={[
+                "Your own list, off the platform",
+                "One thing you sell, on your own checkout",
+                "The reporting habit brands remember",
+                "Me, every week, for 90 days",
+              ]}
+              extra="Application only. We talk first."
+              why="Meta paid me $22,180.93. Then they terminated my ad account. Two appeals, both refused. The money was real. The ground was rented."
+              cta={{ to: "/apply", label: "Apply" }}
+            />
           </div>
         </div>
       </section>
@@ -495,8 +681,14 @@ function PaidProperly() {
               <p className="mx-auto">What if the money landed before you posted?</p>
               <p className="mx-auto">What if brands came to you because they knew exactly what you're for?</p>
             </div>
-            <p className="text-base sm:text-lg md:text-xl font-bold text-neutral-900 mb-6 sm:mb-8 px-4">
+            <p className="text-base sm:text-lg md:text-xl font-bold text-neutral-900 mb-3 px-4">
               That starts with a system. And the system is {price}.
+            </p>
+            {/* Ladder rung 6 · real urgency, no countdown. Fake "Meta Support" scammers hunt
+                this buyer with timers, so there is none here. */}
+            <p className="text-sm sm:text-base text-neutral-700 mb-6 sm:mb-8 px-4">
+              There's no timer on this page. Your deadline is the next brand that asks for your rate.
+              Have your number ready before it arrives.
             </p>
             <BuyButton price={price} label={`YES — Get The Paid Properly System For ${price}`} />
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-xs sm:text-sm text-neutral-600 px-4">
@@ -531,12 +723,24 @@ function PaidProperly() {
                 a: "Yes. It was recorded with photographers, videographers and creators, so the examples are shoots — but a reel is a job like any other. Your hours, your costs, your skill and how the brand uses the video. The client-use part is where creators lose the most money.",
               },
               {
+                q: "I've been scammed before. How do I know this is real?",
+                a: "Check me before you pay me. NOCHILL PTY LTD, registration 2016/507839/07. The Sunday Times (22 November 2025) and News24 (27 February 2026). Try the formula free on this page first. And the do-the-work refund stands.",
+              },
+              {
+                q: "I can't afford another course right now.",
+                a: "My first deal paid R350. I know that feeling. But you're already paying — every deal you price by guessing. One job priced with the formula covers this.",
+              },
+              {
+                q: "I've bought courses before and nothing changed.",
+                a: "Then don't buy a course. Buy a number. You finish with a price you can say out loud, a deposit message saved on your phone, and one real client you've sent it to. If you do the work and still don't have a price you'd send, you get your money back.",
+              },
+              {
                 q: "Is it live or recorded?",
                 a: "Recorded — a live masterclass cut into 13 lessons, 1 hour 42 minutes. If you want me live, add the 1:1 call or the 4-week group after checkout.",
               },
               {
                 q: "Do I pay in dollars?",
-                a: "The price is shown in dollars. South Africans are charged in rand at checkout through Paystack.",
+                a: "Prices are in dollars, so they read the same anywhere in Africa. Paying with a card through Paystack, you're billed the rand amount at checkout.",
               },
               {
                 q: "What if I don't have time?",
@@ -579,6 +783,68 @@ function BuyButton({ label, full = false }: { price: string; label: string; full
       <span className="text-center">{label}</span>
       <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0" />
     </Link>
+  );
+}
+
+type RungCta = { label: string } & ({ to: string; href?: never } | { href: string; to?: never });
+
+function Rung({
+  step,
+  price,
+  title,
+  gets,
+  extra,
+  why,
+  cta,
+  featured = false,
+}: {
+  step: string;
+  price: string | null;
+  title: string;
+  gets: string[];
+  extra?: string;
+  why: string;
+  cta?: RungCta;
+  featured?: boolean;
+}) {
+  const ctaClass =
+    "mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-black min-h-[48px]";
+  return (
+    <Reveal>
+      <div
+        className={`card-glass h-full rounded-2xl p-6 flex flex-col ${featured ? "border-2 border-amber-500 shadow-xl" : ""}`}
+      >
+        <p className="text-xs font-bold uppercase tracking-wider text-amber-700">{step}</p>
+        <p className="mt-2 text-3xl font-black grad-gold">{price || "Opening soon"}</p>
+        <p className="mt-1 text-lg font-black">{title}</p>
+        <ul className="mt-4 space-y-2 text-sm text-neutral-700">
+          {gets.map((g) => (
+            <Li key={g} icon={<Check className="w-4 h-4 text-green-500" />}>{g}</Li>
+          ))}
+        </ul>
+        {extra && <p className="mt-3 text-xs font-bold text-neutral-800">{extra}</p>}
+        <p className="mt-4 text-sm italic text-neutral-600 flex-1">{why}</p>
+        {cta && price && (
+          cta.to ? (
+            <Link
+              to={cta.to}
+              className={`${ctaClass} ${featured ? "bg-gradient-to-r from-yellow-500 to-orange-500 text-black" : "border-2 border-neutral-900 text-neutral-900"}`}
+              style={{ textDecoration: "none" }}
+            >
+              {cta.label} <ArrowRight className="w-4 h-4" />
+            </Link>
+          ) : (
+            <a
+              href={cta.href}
+              className={`${ctaClass} border-2 border-neutral-900 text-neutral-900`}
+              style={{ textDecoration: "none" }}
+            >
+              {cta.label} <ArrowRight className="w-4 h-4" />
+            </a>
+          )
+        )}
+      </div>
+    </Reveal>
   );
 }
 

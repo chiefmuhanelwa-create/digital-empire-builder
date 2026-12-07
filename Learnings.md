@@ -1868,3 +1868,19 @@ argument for `nochill-claim-check` existing.
   production** (`deals_category_and_exclusivity`, `invoice_settings`). Applying
   through the MCP does not create the file; the repo drifts silently unless the
   file is written by hand.
+
+## 2026-12-07 — One funnel on contentpreneur.africa, priced in rand
+
+- **Founder instruction:** Paid Properly is the only funnel; prices must be fair for creators
+  already earning. Set R399 / R499 call / R1,500 group / R9,000 Accelerator — inside the ruled
+  R15 bands and the 🔒 R9,000, replacing R18's $47/$297 USD ladder.
+- **Display stays USD for everyone** (founder, same day: "I am not serving only South
+  Africans, but Africans"). A ZA-only rand display was built and removed the same session.
+  USD shown: $24 / $31 / $92 / $499.
+- **The page and checkout must not deploy before `paid-properly` is published.** Prices are
+  read client-side from `products`; a draft row is invisible to the anon client, so every
+  price renders empty ("Can I Afford ?"). The old code hid this with a hardcoded "$47"
+  fallback, which broke rule 7. Order: migration → publish → deploy.
+- **Retired pages are redirected in `server.ts`, not deleted.** Their files stay; member
+  workspaces (/dashboard, /learn) are untouched so past buyers keep access.
+- Status: tsc + build clean. NOT deployed (awaiting founder go).

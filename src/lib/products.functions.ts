@@ -6,6 +6,7 @@ import { addToMailerLiteGroup } from "@/lib/mailerlite";
 import { groupForTool, assertGroupRouting } from "@/lib/mailerlite-groups";
 import { KIT_FILES } from "@/lib/kit-contents";
 import { utmRawDataPatch } from "@/lib/utm";
+import { resolveDownloadUrl } from "@/lib/download-url";
 
 const GARDEN = z.enum(["deshe", "esev", "etz_pri", "devarim"]);
 const STATUS = z.enum(["draft", "published", "archived"]);
@@ -280,11 +281,9 @@ export const getDownloadUrl = createServerFn({ method: "POST" })
 
     if (!authorized) throw new Error("You don't have access to this download.");
 
-    const { data: signed, error: sErr } = await supabaseAdmin.storage
-      .from("product-files")
-      .createSignedUrl(product.download_path, 60 * 60 * 24); // 24h
-    if (sErr) throw new Error(sErr.message);
-    return { url: signed.signedUrl, title: product.title };
+    const url = await resolveDownloadUrl(product.download_path, 60 * 60 * 24); // 24h
+    if (!url) throw new Error("This download is not available right now. Email info@nochill.co.za.");
+    return { url, title: product.title };
   });
 
 // Free lead-magnet products: email-only capture (no account/signup wall,
@@ -346,11 +345,9 @@ export const claimFreeProduct = createServerFn({ method: "POST" })
         );
     }
 
-    const { data: signed, error: sErr } = await supabaseAdmin.storage
-      .from("product-files")
-      .createSignedUrl(product.download_path, 60 * 60 * 24 * 7);
-    if (sErr) throw new Error(sErr.message);
-    return { url: signed.signedUrl, title: product.title };
+    const url = await resolveDownloadUrl(product.download_path, 60 * 60 * 24 * 7);
+    if (!url) throw new Error("This download is not available right now. Email info@nochill.co.za.");
+    return { url, title: product.title };
   });
 
 // Lists all products the signed-in user has a grant for, with download availability.
@@ -399,11 +396,9 @@ export const getMyDownloadUrl = createServerFn({ method: "POST" })
       .maybeSingle();
     if (!grant) throw new Error("You don't have access to this download.");
 
-    const { data: signed, error: sErr } = await supabaseAdmin.storage
-      .from("product-files")
-      .createSignedUrl(product.download_path, 60 * 60 * 24); // 24h
-    if (sErr) throw new Error(sErr.message);
-    return { url: signed.signedUrl, title: product.title };
+    const url = await resolveDownloadUrl(product.download_path, 60 * 60 * 24); // 24h
+    if (!url) throw new Error("This download is not available right now. Email info@nochill.co.za.");
+    return { url, title: product.title };
   });
 
 // ── Foundation Kit per-framework downloads ───────────────────────────────────

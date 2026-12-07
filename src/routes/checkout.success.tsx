@@ -36,9 +36,9 @@ const FOUNDATION_KIT_UPSELLS = [
   "called-expert-foundations",
 ] as const satisfies readonly string[];
 
-// R18: after the $47 course — the $50 call upgrade (makes it the $97 tier), then the
-// $297 group. Draft products are invisible to the public client, so a rung that is not
-// live yet simply never shows.
+// 2026-12-07: after the course — the 1:1 call, then the 4-week group. Prices come from
+// products.price_cents. Draft products are invisible to the public client, so a rung that
+// is not live yet simply never shows.
 const PAID_PROPERLY_UPSELLS = [
   "paid-properly-1on1",
   "paid-properly-group",

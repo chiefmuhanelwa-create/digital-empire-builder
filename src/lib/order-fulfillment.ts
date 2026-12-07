@@ -7,6 +7,7 @@ import { reportError } from "@/lib/error-logger";
 import { addToMailerLiteGroup } from "@/lib/mailerlite";
 import { BUYERS_GROUP, buyerGroupForProduct } from "@/lib/mailerlite-groups";
 import { MEMBER_DOMAIN } from "@/lib/domains";
+import { resolveDownloadUrl } from "@/lib/download-url";
 
 // Shared post-payment fulfillment for BOTH payment rails (Paystack + Stripe).
 // A provider webhook is responsible for verifying the signature, logging the
@@ -181,13 +182,7 @@ async function sendOrderReceipt(
     (items ?? []).map(async (i) => {
       const path = (i.products as { slug: string; download_path: string | null } | null)
         ?.download_path;
-      let downloadUrl: string | null = null;
-      if (path) {
-        const { data: signed } = await supabaseAdmin.storage
-          .from("product-files")
-          .createSignedUrl(path, 60 * 60 * 24 * 7);
-        downloadUrl = signed?.signedUrl ?? null;
-      }
+      const downloadUrl = path ? await resolveDownloadUrl(path, 60 * 60 * 24 * 7) : null;
       return {
         title: i.product_title,
         quantity: i.quantity,
@@ -347,11 +342,17 @@ export async function fulfillPaidOrder(
   const hasAccelerator = (items ?? []).some(
     (i: { products: { slug: string } | null }) => i.products?.slug === ACCELERATOR_SLUG,
   );
+  // A Paid Properly buyer goes straight into the course, not the generic dashboard.
+  const hasPaidProperly = (items ?? []).some(
+    (i: { products: { slug: string } | null }) => i.products?.slug === "paid-properly",
+  );
   const dashboardPath = hasAccelerator
     ? "/dashboard/accelerator"
     : hasKit
       ? "/dashboard/foundation-kit"
-      : "/dashboard";
+      : hasPaidProperly
+        ? "/learn/paid-properly"
+        : "/dashboard";
 
   // One-click sign-in link → drops the buyer straight into their workspace, signed in.
   let actionUrl: string | null = null;
