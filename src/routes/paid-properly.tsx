@@ -43,6 +43,8 @@ const CALL = "paid-properly-1on1";
 const GROUP = "paid-properly-group";
 const ACCELERATOR = "contentpreneur-90day-cohort";
 const LADDER_SLUGS = [CALL, GROUP, ACCELERATOR] as const;
+const HERO_VIDEO =
+  "https://customer-esnxfwirm3atddsc.cloudflarestream.com/9caeb8a48db7ab98c1a4c4883c858f6b/iframe?preload=metadata";
 
 export const Route = createFileRoute("/paid-properly")({
   head: () => ({
@@ -183,16 +185,19 @@ function PaidProperly() {
             </p>
 
             <div className="relative max-w-3xl mx-auto mb-10">
-              <img
-                src="/paid-properly/course-preview.jpg"
-                alt="Lesson 11 of the course: the pricing formula worked through on a real six-hour job"
-                className="w-full rounded-3xl shadow-2xl border border-neutral-200"
-                loading="eager"
-                width={1280}
-                height={720}
-              />
+              {/* Tool 48 · Taste It — 85 seconds cut from lesson 11: the pricing rule. */}
+              <div className="relative w-full overflow-hidden rounded-3xl shadow-2xl border border-neutral-200 bg-black aspect-[1920/1342]">
+                <iframe
+                  src={HERO_VIDEO}
+                  title="The NoChill pricing rule — 85 seconds from lesson 11"
+                  className="absolute inset-0 h-full w-full border-0"
+                  allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen"
+                  allowFullScreen
+                  loading="eager"
+                />
+              </div>
               <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white border border-yellow-500/40 px-4 py-1.5 text-xs sm:text-sm font-bold text-amber-700">
-                Inside lesson 11 · the formula on a real job
+                Watch · the pricing rule from lesson 11 · 85 sec
               </span>
             </div>
 
