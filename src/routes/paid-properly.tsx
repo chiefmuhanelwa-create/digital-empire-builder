@@ -35,6 +35,8 @@ import {
   Moon,
   Receipt,
   ShieldCheck,
+  Play,
+  Volume2,
 } from "lucide-react";
 
 const SLUG = "paid-properly";
@@ -162,26 +164,28 @@ function PaidProperly() {
       </header>
 
       {/* Hero Section */}
-      <section className="pt-28 pb-16 sm:py-36 relative overflow-hidden">
+      {/* Hero, in Sales Mind order: Feeler first (Tool 16 hook + Tool 22 reality check, in
+          the second person), then Taste It (Tool 48: the video, inside the first phone
+          screen), then the Thinker (promise, receipt, price, one CTA). */}
+      <section className="pt-20 pb-14 sm:pt-32 sm:pb-24 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-amber-50 via-white to-[#FAFAF7]" />
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <Reveal className="text-center mb-12">
-            <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-amber-700 mb-5">
-              For creators who are already getting paid — just not properly
+          <div className="text-center mb-10">
+            <p className="text-[11px] sm:text-sm font-bold uppercase tracking-[0.18em] text-amber-700 mb-2 sm:mb-4">
+              For creators already getting paid — just not properly
             </p>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black mb-6 leading-tight">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight">
               Famous Is <span className="grad-gold">Not Paid.</span>
-              <span className="text-neutral-600 block mt-3 text-2xl sm:text-3xl md:text-4xl">
-                Price your next deal properly — and get paid before you post.
-              </span>
             </h1>
-            <p className="text-lg sm:text-xl md:text-2xl text-neutral-700 max-w-4xl mx-auto mb-4">
-              (Without needing more followers, begging brands, or waiting to go viral)
+            <p className="mt-2 sm:mt-4 text-base sm:text-xl md:text-2xl font-bold text-neutral-700 max-w-3xl mx-auto">
+              A brand asked your rate. You guessed. They said yes too fast.
             </p>
-            <p className="text-base sm:text-lg text-neutral-600 max-w-3xl mx-auto mb-8 px-4">
-              My first brand deal paid R350. I guessed that number. This is the 13-lesson system I
-              wish someone had handed me — one formula for your price, one rule for getting paid,
-              one path from a post to a booking. <span className="font-bold text-amber-700">{price}</span>, once.
+
+            <p className="mt-4 mb-2 inline-flex items-center gap-2 rounded-full bg-neutral-900 px-4 py-2 text-xs sm:text-sm font-bold text-white">
+              <Play className="w-4 h-4 fill-current text-yellow-400" />
+              Tap play · turn your sound on
+              <Volume2 className="w-4 h-4 text-yellow-400" />
+              · 85 sec
             </p>
 
             <div className="relative max-w-3xl mx-auto mb-10">
@@ -197,12 +201,25 @@ function PaidProperly() {
                 />
               </div>
               <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white border border-yellow-500/40 px-4 py-1.5 text-xs sm:text-sm font-bold text-amber-700">
-                Watch · the pricing rule from lesson 11 · 85 sec
+                The pricing rule · from lesson 11
               </span>
             </div>
 
-            <BuyButton price={price} label={`Get The Paid Properly System For ${price}`} />
-          </Reveal>
+            <Reveal>
+              <p className="text-xl sm:text-2xl md:text-3xl font-black text-neutral-800 max-w-3xl mx-auto">
+                Price your next deal properly — and get paid before you post.
+              </p>
+              <p className="mt-2 text-base sm:text-lg text-neutral-600 max-w-3xl mx-auto">
+                Without more followers, begging brands, or waiting to go viral.
+              </p>
+              <p className="mt-5 text-base sm:text-lg text-neutral-600 max-w-3xl mx-auto mb-8 px-2">
+                My first brand deal paid R350. I guessed that number. This is the 13-lesson system I
+                wish someone had handed me — one formula for your price, one rule for getting paid,
+                one path from a post to a booking. <span className="font-bold text-amber-700">{price}</span>, once.
+              </p>
+              <BuyButton price={price} label={`Get The Paid Properly System For ${price}`} />
+            </Reveal>
+          </div>
         </div>
       </section>
 
