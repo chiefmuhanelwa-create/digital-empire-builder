@@ -1,0 +1,7 @@
+-- Cleaned edits of four lessons (2026-12-07): cuts a follower count not in the ledger (01),
+-- an event-specific line (04), a SARS debt figure and a named person (12), and two named
+-- people with a past deadline (13). The originals stay in Stream, unlinked.
+update public.lessons l set video_url = 'https://customer-esnxfwirm3atddsc.cloudflarestream.com/e6f0c80a74c1959fd4bc4f098b4267ac/iframe' from public.modules m, public.products p where l.module_id = m.id and m.product_id = p.id and p.slug = 'paid-properly' and l.slug = 'my-journey';
+update public.lessons l set video_url = 'https://customer-esnxfwirm3atddsc.cloudflarestream.com/e513f14b2e8b5299aa18f62ee12b8540/iframe' from public.modules m, public.products p where l.module_id = m.id and m.product_id = p.id and p.slug = 'paid-properly' and l.slug = 'mindset-skillset-toolset';
+update public.lessons l set video_url = 'https://customer-esnxfwirm3atddsc.cloudflarestream.com/997f614e3bedc4e438ca4395ac94f6ef/iframe' from public.modules m, public.products p where l.module_id = m.id and m.product_id = p.id and p.slug = 'paid-properly' and l.slug = 'no-deposit-no-date';
+update public.lessons l set video_url = 'https://customer-esnxfwirm3atddsc.cloudflarestream.com/1bfed0b0acb3cd91b706f1be599808af/iframe' from public.modules m, public.products p where l.module_id = m.id and m.product_id = p.id and p.slug = 'paid-properly' and l.slug = 'your-next-7-days';

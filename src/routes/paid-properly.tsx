@@ -561,7 +561,7 @@ function PaidProperly() {
                 <span className="text-3xl sm:text-4xl md:text-5xl font-black grad-gold">{price}</span>
               </div>
               <p className="text-center text-xs sm:text-sm text-green-700 mt-3 sm:mt-4">
-                One properly priced deal pays for this. Charged in rand at checkout.
+                One properly priced deal pays for this. Paid in US dollars by card.
               </p>
             </div>
           </div>
@@ -740,7 +740,7 @@ function PaidProperly() {
               },
               {
                 q: "Do I pay in dollars?",
-                a: "Prices are in dollars, so they read the same anywhere in Africa. Paying with a card through Paystack, you're billed the rand amount at checkout.",
+                a: "Yes. Prices are in US dollars and you pay in dollars by card, through Stripe — the same price anywhere in Africa. Your bank converts it.",
               },
               {
                 q: "What if I don't have time?",

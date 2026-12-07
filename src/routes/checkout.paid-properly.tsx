@@ -18,7 +18,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { initializeCheckout, initializeStripeCheckout } from "@/lib/checkout.functions";
 import { formatPrice, USD_DISPLAY } from "@/lib/gardens";
 import { useAuth } from "@/lib/auth-context";
-import { useCountry, shouldUseStripe } from "@/lib/currency";
+import { useCountry } from "@/lib/currency";
 import { useCanonicalDomain } from "@/lib/canonical-domain";
 
 const MAIN = "paid-properly";
@@ -56,7 +56,9 @@ type Row = { slug: string; title: string; price_cents: number; currency: string;
 function PaidProperlyCheckout() {
   const { user } = useAuth();
   const country = useCountry();
-  const stripe = shouldUseStripe(country);
+  // 2026-12-07 founder instruction: the funnel is priced and paid in US dollars for
+  // buyers anywhere in Africa, so every Paid Properly order goes through Stripe.
+  const stripe = true;
   useCanonicalDomain();
   const initFn = useServerFn(initializeCheckout);
   const initStripeFn = useServerFn(initializeStripeCheckout);
@@ -211,7 +213,7 @@ function PaidProperlyCheckout() {
 
               <div className="flex items-center gap-2 text-xs sm:text-sm text-neutral-600 justify-center">
                 <Lock className="w-4 h-4 flex-shrink-0" />
-                <span className="text-center">Secure checkout via {stripe ? "Stripe" : "Paystack"} · charged in your local currency</span>
+                <span className="text-center">Secure checkout via Stripe · charged in US dollars</span>
               </div>
 
               <button type="button" disabled={!ready} onClick={pay}
