@@ -20,6 +20,7 @@ import { formatPrice, USD_DISPLAY } from "@/lib/gardens";
 import { useAuth } from "@/lib/auth-context";
 import { useCountry } from "@/lib/currency";
 import { useCanonicalDomain } from "@/lib/canonical-domain";
+import { RR_CSS, RR_FONT, RR_FONT_LINKS } from "@/components/rr-style";
 
 const MAIN = "paid-properly";
 
@@ -59,7 +60,7 @@ const BUMPS = [
 ] as const;
 
 export const Route = createFileRoute("/checkout/paid-properly")({
-  head: () => ({ meta: [{ title: "Checkout — The Paid Properly System" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Checkout — The Paid Properly System" }, { name: "robots", content: "noindex" }], links: RR_FONT_LINKS }),
   component: PaidProperlyCheckout,
 });
 
@@ -129,186 +130,181 @@ function PaidProperlyCheckout() {
   const ready = !!main && !!(user?.email ?? email) && !!tsToken && !mut.isPending;
 
   return (
-    <div className="funnel pp-light bg-[#FAFAF7] text-neutral-900 min-h-screen py-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Link to="/paid-properly" className="inline-flex items-center gap-2 text-sm text-neutral-600 hover:text-neutral-900 mb-6" style={{ textDecoration: "none" }}>
-          <ArrowLeft className="w-4 h-4" /> Back to the system
-        </Link>
+    <div className="pp-rr rr-dark min-h-screen text-white" style={{ fontFamily: RR_FONT }}>
+      <style>{RR_CSS}</style>
 
-        <div className="text-center mb-8">
-          <Link to="/" className="text-2xl font-black grad-gold" style={{ textDecoration: "none" }}>NOCHILL</Link>
+      <header className="border-b border-white/10">
+        <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
+          <Link to="/paid-properly" className="inline-flex items-center gap-1.5 text-sm text-white/70 hover:text-white" style={{ textDecoration: "none" }}>
+            <ArrowLeft className="h-4 w-4" /> Back
+          </Link>
+          <Link to="/paid-properly" style={{ textDecoration: "none" }} className="text-center leading-none">
+            <span className="block text-base sm:text-lg font-extrabold tracking-wide text-white">CONTENT<span className="text-gold">PRENEUR</span></span>
+            <span className="block mt-1 text-[10px] tracking-[0.55em] text-white/90">AFRICA</span>
+          </Link>
+          <span className="inline-flex items-center gap-1 text-xs text-white/70"><Lock className="h-3.5 w-3.5" /> Secure</span>
+        </div>
+      </header>
+
+      <div className="mx-auto max-w-6xl px-4 py-8 sm:py-12">
+        {/* The transformation, restated at the moment of decision (Tool 24 · Input → Process → Output). */}
+        <div className="text-center">
+          <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-gold">One step left</p>
+          <h1 className="mt-2 text-3xl sm:text-5xl font-semibold leading-tight">
+            From Unpaid Creator <span className="block gold-u mt-1">To Contentpreneur</span>
+          </h1>
+          <p className="mx-auto mt-3 max-w-2xl font-light text-white/85">
+            You're not buying videos. You're becoming a business person who creates — with a price, a system and people you own.
+          </p>
         </div>
 
-        {/* Progress Indicator */}
-        <div className="flex items-center justify-center gap-1 sm:gap-3 mb-8 sm:mb-12 max-w-2xl mx-auto px-4">
-          <Step state="done" n={1} label="Your System" />
-          <div className="flex-1 h-0.5 bg-yellow-500 min-w-[20px]" />
-          <Step state="now" n={2} label="Payment Details" />
-          <div className="flex-1 h-0.5 bg-neutral-200 min-w-[20px]" />
-          <Step state="next" n={3} label="Access" />
+        <div className="mt-8 flex items-center justify-center gap-2 sm:gap-3 max-w-xl mx-auto">
+          <Step state="done" n={1} label="Your system" />
+          <div className="h-0.5 flex-1 bg-gold min-w-[20px]" />
+          <Step state="now" n={2} label="Your details" />
+          <div className="h-0.5 flex-1 bg-white/20 min-w-[20px]" />
+          <Step state="next" n={3} label="Instant access" />
         </div>
 
-        <div className="grid lg:grid-cols-5 gap-8">
-          {/* Left Column */}
-          <div className="lg:col-span-3">
-            <h2 className="text-2xl sm:text-3xl font-black mb-6">You're One Step Away From Getting Paid Properly</h2>
+        <div className="mt-10 grid gap-8 lg:grid-cols-5">
+          {/* Form card — light, like the reference "reserve your spot" box */}
+          <div className="lg:col-span-3 rounded-2xl bg-[#F4F4F4] text-neutral-900 p-5 sm:p-8 shadow-2xl">
+            <h2 className="text-center text-2xl sm:text-3xl font-semibold">
+              <span className="text-gold-dark">Start</span> Your Transformation
+            </h2>
+            <p className="mt-1 text-center text-3xl font-extrabold">{label(MAIN, "")}</p>
+            <p className="text-center text-sm text-neutral-600">Paid once · instant access · do-the-work refund</p>
 
-            <div className="bg-gradient-to-br from-white to-neutral-50 border border-neutral-200 rounded-2xl p-6 mb-8">
-              <h3 className="text-xl font-black mb-4">Your Order</h3>
-              <div className="flex justify-between items-start gap-4 pb-3 border-b border-neutral-200">
-                <div>
-                  <p className="font-bold">The Paid Properly System</p>
-                  <ul className="text-sm text-neutral-600 mt-1 space-y-0.5">
-                    <li>• 13 video lessons — all 7 stages</li>
-                    <li>• The pricing formula + the deposit message</li>
-                    <li>• Your 7-day action plan</li>
-                  </ul>
-                </div>
-                <span className="font-bold text-amber-700">{label(MAIN, "")}</span>
-              </div>
-              {bumps.filter((b) => picked[b.slug]).map((b) => (
-                <div key={b.slug} className="flex justify-between items-start gap-4 py-3 border-b border-neutral-200">
-                  <p className="font-bold">{bySlug.get(b.slug)?.title}</p>
-                  <span className={`font-bold ${b.tone.line}`}>{label(b.slug, "")}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="space-y-6">
+            <div className="mt-6 space-y-3">
               {user ? (
-                <div className="bg-gradient-to-br from-green-500/10 to-emerald-500/10 border border-green-500/30 rounded-2xl p-6 flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-green-500 flex items-center justify-center"><Check className="w-6 h-6 text-white" /></div>
-                  <div>
-                    <p className="font-bold text-lg">You're logged in</p>
-                    <p className="text-sm text-neutral-700">Buying as {user.email}. Access is added to your account.</p>
-                  </div>
+                <div className="flex items-center gap-3 rounded-xl border border-green-600/30 bg-green-600/10 p-4">
+                  <Check className="h-6 w-6 text-green-700" />
+                  <p className="text-sm"><b>You're logged in</b> — buying as {user.email}. Access is added to your account.</p>
                 </div>
               ) : (
                 <>
-                  <Field label="Email address — where your access is sent">
-                    <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com"
-                      className="w-full px-4 py-3 bg-white border border-neutral-200 rounded-xl text-neutral-900 placeholder-neutral-400 focus:border-yellow-500 focus:outline-none" />
-                  </Field>
-                  <Field label="Full name">
-                    <input value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="Your name"
-                      className="w-full px-4 py-3 bg-white border border-neutral-200 rounded-xl text-neutral-900 placeholder-neutral-400 focus:border-yellow-500 focus:outline-none" />
-                  </Field>
+                  <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your email — your access goes here"
+                    className="w-full rounded-md border border-neutral-300 bg-white px-4 py-3.5 text-neutral-900 placeholder-neutral-400 focus:border-[#D4A82F] focus:outline-none" />
+                  <input value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="Your name"
+                    className="w-full rounded-md border border-neutral-300 bg-white px-4 py-3.5 text-neutral-900 placeholder-neutral-400 focus:border-[#D4A82F] focus:outline-none" />
                 </>
               )}
+            </div>
 
-              {/* Order Bumps */}
-              {bumps.map((b) => (
-                <div key={b.slug} className={`bg-gradient-to-br ${b.tone.box} border-2 rounded-2xl p-4 sm:p-6`}>
-                  <label className="flex items-start gap-3 sm:gap-4 cursor-pointer">
-                    <input type="checkbox" checked={!!picked[b.slug]} onChange={(e) => setPicked((p) => ({ ...p, [b.slug]: e.target.checked }))}
-                      className={`w-5 h-5 sm:w-6 sm:h-6 mt-1 rounded border-2 ${b.tone.check} cursor-pointer flex-shrink-0`} />
-                    {"image" in b && (
-                      <img src={b.image} alt="" width={80} height={121} loading="lazy"
-                        className="w-16 sm:w-20 rounded-md shadow-lg flex-shrink-0" />
-                    )}
-                    <div className="flex-1 min-w-0">
-                      <div className="flex flex-col sm:flex-row sm:items-center gap-2 mb-2">
-                        <span className={`px-2 py-1 border rounded text-xs font-bold w-fit ${b.tone.chip}`}>{b.tag}</span>
-                        <span className="text-base sm:text-xl font-black">{b.title}</span>
-                      </div>
-                      <p className="text-neutral-700 mb-3">{b.body}</p>
-                      <ul className="space-y-1 text-sm text-neutral-600 mb-3">
-                        {b.points.map((p) => <li key={p}>• {p}</li>)}
-                      </ul>
-                      <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                        <span className="text-xl sm:text-2xl font-black grad-gold">{label(b.slug, "")}</span>
-                        <span className={`text-xs sm:text-sm font-bold ${b.tone.line}`}>{b.note}</span>
-                      </div>
-                    </div>
-                  </label>
-                </div>
-              ))}
-
-              {/* "allow": a widget that cannot load must never be the reason a sale is lost. */}
-              <TurnstileGate ref={tsRef} onToken={setTsToken} unavailablePolicy="allow" />
-
-              <div className="flex items-center gap-2 text-xs sm:text-sm text-neutral-600 justify-center">
-                <Lock className="w-4 h-4 flex-shrink-0" />
-                <span className="text-center">Secure checkout via Stripe · charged in US dollars</span>
+            <h3 className="mt-7 text-center text-xl font-semibold">Your Order</h3>
+            <div className="mt-3 rounded-lg bg-white p-4 text-sm">
+              <div className="flex justify-between gap-4 font-semibold">
+                <span>The Paid Properly System — 13 lessons, all 7 stages</span><span>{label(MAIN, "")}</span>
               </div>
+              <p className="mt-1 text-neutral-600">Includes the Paid Properly Workbook · lifetime access</p>
+            </div>
 
-              <button type="button" disabled={!ready} onClick={pay}
-                className="w-full px-6 sm:px-8 py-4 sm:py-5 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-full text-black font-black text-base sm:text-xl flex items-center justify-center gap-2 sm:gap-3 glow-gold transition-transform hover:scale-[1.02] active:scale-[0.98] shadow-2xl disabled:opacity-50 disabled:cursor-not-allowed min-h-[56px]">
-                {mut.isPending ? "Starting…" : (<><span>Complete My Order — Get Instant Access</span><ArrowRight className="w-5 h-5 sm:w-6 sm:h-6" /></>)}
-              </button>
+            {/* Order bumps — the classic dashed box (Tool 18 · Magnify) */}
+            <div className="mt-5 space-y-4">
+              {bumps.map((b) => (
+                <label key={b.slug} className="block cursor-pointer rounded-lg border-2 border-dashed border-[#D4A82F] bg-[#FFFCE9]">
+                  <div className="flex items-center gap-3 rounded-t-md bg-[#F6E7B8] px-4 py-2.5">
+                    <input type="checkbox" checked={!!picked[b.slug]} onChange={(e) => setPicked((p) => ({ ...p, [b.slug]: e.target.checked }))}
+                      className="h-5 w-5 flex-shrink-0 cursor-pointer accent-[#B8891F]" />
+                    <span className="font-bold text-neutral-900 text-sm sm:text-base">{b.title}</span>
+                  </div>
+                  <div className="flex items-start gap-3 p-4">
+                    {"image" in b && (
+                      <img src={b.image} alt="" width={80} height={121} loading="lazy" className="w-14 sm:w-16 rounded shadow-md flex-shrink-0" />
+                    )}
+                    <div className="min-w-0 text-sm text-neutral-800">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-[#B8891F]">{b.tag}</p>
+                      <p className="mt-1">{b.body}</p>
+                      <p className="mt-2 text-neutral-600">{b.points.join(" · ")}</p>
+                      <p className="mt-2"><b className="text-lg">{label(b.slug, "")}</b> <span className="text-neutral-600">{b.note}</span></p>
+                    </div>
+                  </div>
+                </label>
+              ))}
+            </div>
 
-              <p className="text-center text-sm text-neutral-600">
-                Questions? Email <span className="text-amber-700 select-all">info@nochill.co.za</span>
+            <div className="mt-6 flex justify-between border-t border-neutral-300 pt-4 text-lg">
+              <span className="font-semibold">Total today</span>
+              <span className="text-2xl font-extrabold">${total.toFixed(0)}</span>
+            </div>
+
+            {/* "allow": a widget that cannot load must never be the reason a sale is lost. */}
+            <div className="mt-4"><TurnstileGate ref={tsRef} onToken={setTsToken} unavailablePolicy="allow" /></div>
+
+            <button type="button" disabled={!ready} onClick={pay}
+              className="rr-btn mt-4 flex w-full flex-col items-center justify-center px-6 py-4 min-h-[60px] disabled:opacity-60 disabled:cursor-not-allowed">
+              {mut.isPending ? (
+                <span className="text-lg font-bold">Starting…</span>
+              ) : (
+                <>
+                  <span className="text-lg sm:text-xl font-bold leading-tight">Complete My Order — Get Instant Access</span>
+                  <span className="mt-0.5 text-[11px] sm:text-xs font-medium opacity-80">And start becoming a contentpreneur tonight</span>
+                </>
+              )}
+            </button>
+            <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-neutral-600">
+              <Lock className="h-3.5 w-3.5" /> Secure checkout via Stripe · charged in US dollars
+            </p>
+          </div>
+
+          {/* Right column — reassurance on the dark background */}
+          <div className="lg:col-span-2 space-y-5">
+            <div className="rr-card p-6">
+              <h3 className="text-lg font-bold">Where you are → where you'll be</h3>
+              <ul className="mt-4 space-y-3 text-sm font-light">
+                {[
+                  ["Posting and hoping", "Posting with a price list and a booking path"],
+                  ["Guessing your rate in the DMs", "Saying a number from a formula — without your voice shaking"],
+                  ["Paid after you post, if at all", "A deposit before you post"],
+                  ["Followers on rented land", "People you own: numbers and emails"],
+                ].map(([from, to]) => (
+                  <li key={from}>
+                    <span className="text-white/55 line-through decoration-red-400/70">{from}</span>
+                    <span className="block font-semibold text-white">→ {to}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rr-card p-6">
+              <h3 className="text-lg font-bold">100% Do-The-Work <span className="text-gold">Guarantee</span></h3>
+              <p className="mt-2 text-sm font-light text-white/85">
+                Watch the lessons, run one job through the formula, send the deposit message. If you still don't have a price you'd send, I refund every cent.
               </p>
             </div>
-          </div>
 
-          {/* Right Column - Order Summary */}
-          <div className="lg:col-span-2">
-            <div className="lg:sticky lg:top-8 space-y-6">
-              <div className="bg-gradient-to-br from-white to-neutral-50 border border-neutral-200 rounded-2xl p-6">
-                <h3 className="text-xl font-black mb-4">Order Summary</h3>
-                <div className="space-y-3 mb-6">
-                  <div className="flex justify-between items-center gap-3"><span>The Paid Properly System</span><span className="font-bold">{label(MAIN, "")}</span></div>
-                  {bumps.filter((b) => picked[b.slug]).map((b) => (
-                    <div key={b.slug} className={`flex justify-between items-center gap-3 ${b.tone.line}`}>
-                      <span>{bySlug.get(b.slug)?.title}</span><span className="font-bold">{label(b.slug, "")}</span>
-                    </div>
-                  ))}
-                </div>
-                <div className="border-t-2 border-yellow-500/30 pt-4 flex justify-between items-center">
-                  <span className="text-xl font-black">Total:</span>
-                  <span className="text-3xl font-black grad-gold">${total.toFixed(0)}</span>
-                </div>
-                {!stripe && <p className="mt-2 text-right text-xs text-neutral-600">Billed in rand at checkout</p>}
-              </div>
-
-              <div className="bg-gradient-to-br from-green-500/5 to-emerald-500/5 border border-green-500/20 rounded-2xl p-6">
-                <div className="flex items-center gap-3 mb-3"><Check className="w-6 h-6 text-green-500" /><h4 className="font-black">Do-the-work refund</h4></div>
-                <p className="text-sm text-neutral-700">Watch the lessons, run one job through the formula, send the deposit message. If you still don't have a price you'd send, I refund you.</p>
-              </div>
-
-              <div className="space-y-4">
-                <h4 className="font-black">What Happens Next:</h4>
-                <ul className="space-y-3">
-                  {["Complete your payment", "Your login arrives by email", "Watch lesson 1 tonight", "Run your next job through the formula", "Send your first deposit message"].map((t, i) => (
-                    <li key={t} className="flex items-start gap-3">
-                      <div className="w-6 h-6 rounded-full bg-yellow-500/20 flex items-center justify-center flex-shrink-0 mt-0.5"><span className="text-xs font-bold text-amber-700">{i + 1}</span></div>
-                      <span className="text-sm text-neutral-700">{t}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            <div className="rr-card p-6">
+              <h3 className="text-lg font-bold">What happens next</h3>
+              <ol className="mt-3 space-y-2.5 text-sm font-light">
+                {["Complete your payment", "Your login arrives by email — straight into the course", "Watch lesson 1 tonight", "Run your next job through the formula", "Send your first deposit message"].map((t, i) => (
+                  <li key={t} className="flex gap-3">
+                    <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-gold text-xs font-extrabold text-black">{i + 1}</span>
+                    {t}
+                  </li>
+                ))}
+              </ol>
             </div>
+
+            <p className="text-center text-sm font-light text-white/70">Questions? <span className="select-all text-gold">info@nochill.co.za</span></p>
           </div>
         </div>
-
-        <footer className="border-t border-neutral-200 py-6 mt-12 text-center text-sm text-neutral-500">
-          © {new Date().getFullYear()} NOCHILL PTY LTD. All rights reserved.
-        </footer>
       </div>
+
+      <footer className="border-t border-white/10 py-8 text-center text-xs text-white/60">
+        Copyright © {new Date().getFullYear()} NOCHILL PTY LTD (2016/507839/07) | All Rights Reserved
+      </footer>
     </div>
   );
 }
 
 function Step({ state, n, label }: { state: "done" | "now" | "next"; n: number; label: string }) {
-  const dot = state === "done" ? "bg-green-500" : state === "now" ? "bg-yellow-500" : "bg-neutral-200";
-  const text = state === "done" ? "text-green-700" : state === "now" ? "text-amber-700" : "text-neutral-500";
+  const dot = state === "done" ? "bg-green-600 text-white" : state === "now" ? "bg-gold text-black" : "bg-white/15 text-white/60";
   return (
-    <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
-      <div className={`w-6 h-6 sm:w-8 sm:h-8 rounded-full ${dot} flex items-center justify-center`}>
-        {state === "done" ? <Check className="w-3 h-3 sm:w-5 sm:h-5 text-white" /> : <span className={`font-bold text-xs sm:text-base ${state === "now" ? "text-black" : "text-neutral-500"}`}>{n}</span>}
+    <div className="flex flex-shrink-0 items-center gap-1.5 sm:gap-2">
+      <div className={`flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full text-xs sm:text-sm font-extrabold ${dot}`}>
+        {state === "done" ? <Check className="h-4 w-4" /> : n}
       </div>
-      <span className={`text-xs sm:text-sm font-semibold ${text} hidden sm:inline`}>{label}</span>
-    </div>
-  );
-}
-
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div>
-      <label className="block text-sm font-semibold mb-2">{label}</label>
-      {children}
+      <span className={`hidden sm:inline text-sm font-semibold ${state === "next" ? "text-white/60" : "text-white"}`}>{label}</span>
     </div>
   );
 }

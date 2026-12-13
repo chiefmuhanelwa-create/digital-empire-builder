@@ -24,6 +24,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { formatPrice } from "@/lib/gardens";
 import { useCountry } from "@/lib/currency";
 import { Check, Play, Volume2, AlertTriangle, ArrowRight, Calculator } from "lucide-react";
+import { RR_CSS } from "@/components/rr-style";
 
 const SLUG = "paid-properly";
 const CHECKOUT = "/checkout/paid-properly";
@@ -32,21 +33,21 @@ const GROUP = "paid-properly-group";
 const ACCELERATOR = "contentpreneur-90day-cohort";
 const LADDER_SLUGS = [CALL, GROUP, ACCELERATOR] as const;
 const HERO_VIDEO =
-  "https://customer-esnxfwirm3atddsc.cloudflarestream.com/f9ad3ccf291c6d6d40fd4faddc33e85c/iframe?preload=metadata";
+  "https://customer-esnxfwirm3atddsc.cloudflarestream.com/56b0f5e5f145674f4b9ecdc8444184e0/iframe?preload=metadata";
 const P = "/paid-properly/photos";
 
 export const Route = createFileRoute("/paid-properly")({
   head: () => ({
     meta: [
-      { title: "Famous Is Not Paid — The Paid Properly System" },
+      { title: "From Unpaid Creator To Contentpreneur — The Paid Properly System" },
       {
         name: "description",
         content:
-          "13 lessons for creators who are already getting paid — just not properly. Price your next deal from a formula and get paid upfront, without needing more followers.",
+          "Famous is not paid. 13 lessons, 7 stages: from a creator who posts and hopes to a contentpreneur — a business person who creates, with a price, a booking path and people you own.",
       },
       // Share cards (WhatsApp, Instagram, Facebook) otherwise inherit the root's
       // "CHKPLT — …" title on a contentpreneur.africa link.
-      { property: "og:title", content: "Famous Is Not Paid — The Paid Properly System" },
+      { property: "og:title", content: "From Unpaid Creator To Contentpreneur" },
       {
         property: "og:description",
         content: "My first brand deal paid R350. I guessed. 13 lessons to price your next deal properly and get paid before you post.",
@@ -117,7 +118,7 @@ function PaidProperly() {
 
   return (
     <div className="pp-rr min-h-screen text-white" style={{ fontFamily: "Raleway, ui-sans-serif, system-ui, sans-serif" }}>
-      <style>{CSS}</style>
+      <style>{RR_CSS}</style>
 
       {/* Wordmark header */}
       <header className="rr-dark border-b border-white/10">
@@ -134,11 +135,12 @@ function PaidProperly() {
       {/* ── HERO: Feeler first (16 hook, 22 reality check), then Taste It (48), then one CTA ── */}
       <section className="rr-dark pb-14 sm:pb-20">
         <div className="mx-auto max-w-3xl px-4 pt-3 sm:pt-10 text-center">
-          <h1 className="text-[2rem] sm:text-5xl font-bold leading-[1.1]">
-            Famous Is <span className="gold-u italic">Not Paid…</span>
+          <p className="text-[11px] sm:text-sm font-bold uppercase tracking-[0.22em] text-gold">Famous is not paid.</p>
+          <h1 className="mt-1 text-[1.75rem] sm:text-5xl font-bold leading-[1.1]">
+            From Unpaid Creator To <span className="gold-u italic">Contentpreneur</span>
           </h1>
-          <p className="mt-2 sm:mt-4 text-base sm:text-xl font-medium text-white/90 leading-snug">
-            A brand asked your rate. You guessed. <b className="font-bold text-white">They said yes too fast.</b>
+          <p className="mt-2 sm:mt-4 text-[15px] sm:text-xl font-medium text-white/90 leading-snug">
+            You create every day. The app gets paid. The brand gets paid. <b className="font-bold text-white">You get exposure.</b>
           </p>
 
           <div className="relative mt-5 sm:mt-7">
@@ -148,7 +150,7 @@ function PaidProperly() {
             <div className="relative overflow-hidden rounded-lg border-2 border-gold/70 bg-black aspect-[1920/1342] shadow-[0_10px_40px_-10px_rgba(212,168,47,0.45)]">
               <iframe
                 src={HERO_VIDEO}
-                title="Mindset × Skillset × Toolset — 54 seconds from lesson 4"
+                title="Be a business person creating content — one minute from lesson 2"
                 className="absolute inset-0 h-full w-full border-0"
                 allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen"
                 allowFullScreen
@@ -158,7 +160,7 @@ function PaidProperly() {
           </div>
 
           <div className="mt-4 sm:mt-6">
-            <GoldButton to={CHECKOUT} label={`Yes! Get The Full System — ${price}`} sub="And get paid before you post" />
+            <GoldButton to={CHECKOUT} label={`Start My Transformation — ${price}`} sub="From unpaid creator to contentpreneur" />
             <p className="mt-2 text-xs sm:text-sm text-white/70">Instant access · paid once · do-the-work refund</p>
           </div>
         </div>
@@ -168,8 +170,8 @@ function PaidProperly() {
       <section className="rr-dark py-12 sm:py-16">
         <div className="mx-auto max-w-2xl px-5 text-lg sm:text-xl font-light leading-relaxed space-y-6">
           <p>
-            What if <i className="font-medium">everything you've been told</i> about getting paid as a creator is
-            actually keeping you <b className="font-bold">guessing?</b>
+            What if <i className="font-medium">everything you've been told</i> about growing as a creator is
+            actually what keeps you <b className="font-bold">unpaid?</b>
           </p>
           <p>
             <span className="u-white">There's a reason</span> a brand asks for your rate before it tells you the budget.
@@ -187,12 +189,13 @@ function PaidProperly() {
             <b className="font-bold">somebody else decides what you earn, and you find out afterwards.</b>
           </p>
           <p>
-            But what if there's a <b className="text-gold font-semibold">simple formula</b> that puts the number back in
-            your hands — one so plain that once you see it, you'll wonder why nobody showed you before?
+            But what if you stopped being a creator who hopes — and became a{" "}
+            <b className="text-gold font-semibold">contentpreneur</b>: a business person who creates? Same phone. Same
+            talent. A different way of working — so plain that once you see it, you'll wonder why nobody showed you before.
           </p>
           <p>
             <b className="font-bold">In 13 short lessons (1 hour 42),</b> recorded live with working creatives, I break
-            down the <span className="u-white">exact system</span> I wish someone had handed me —
+            down the <span className="u-white">exact 7 stages</span> I went through myself —
           </p>
           <div className="grid grid-cols-5 gap-4 items-center">
             <img src={`${P}/bathroom.jpg`} alt="Ndivhuwo in the university bathroom he once slept in" width={900} height={1200}
@@ -205,10 +208,10 @@ function PaidProperly() {
           </div>
           <p>
             Together, these lessons show you why posting harder is <i className="font-medium">quietly keeping you
-            underpaid.</i>
+            unpaid</i> — and what a contentpreneur does instead.
           </p>
           <div className="pt-2 text-center">
-            <GoldButton to={CHECKOUT} label={`Yes! Get The Full System — ${price}`} sub="And stop guessing your price" />
+            <GoldButton to={CHECKOUT} label={`Yes! Start My Transformation — ${price}`} sub="And stop creating for free" />
           </div>
         </div>
       </section>
@@ -217,8 +220,9 @@ function PaidProperly() {
       <section className="bg-[#232323] py-8">
         <p className="mx-auto max-w-2xl px-5 text-base sm:text-lg font-light leading-relaxed">
           <AlertTriangle className="inline h-5 w-5 -mt-1 mr-1 text-gold fill-gold/20" />
-          <b className="font-bold">WARNING:</b> When you finish this system, you'll have a price you can say out loud,
-          a deposit rule and the message to send. You will never type a number into a DM the same way again.
+          <b className="font-bold">WARNING:</b> When you finish this system, you won't think like a creator who hopes
+          again. You'll have a bio line, a price list, a booking path and people you own. You will never type a number
+          into a DM the same way again.
         </p>
       </section>
 
@@ -239,19 +243,72 @@ function PaidProperly() {
         </div>
       </section>
 
-      {/* ── WHAT YOU'LL GAIN (Tool 10 What & Why, Tool 11 Edge) ── */}
+      {/* ── WHAT IS A CONTENTPRENEUR? Plain speech: name it, say what it means, say what to do.
+          Tool 9 de-chunk, Tool 24 Input → Process → Output, Tool 23 contrast. ── */}
+      <section className="rr-dark py-14 sm:py-20">
+        <div className="mx-auto max-w-3xl px-5">
+          <h2 className="text-center text-3xl sm:text-4xl font-medium leading-tight">
+            So What Is A <span className="gold-u">Contentpreneur?</span>
+          </h2>
+          <div className="mt-6 space-y-4 text-lg font-light leading-relaxed">
+            <p>
+              <b className="font-bold">A contentpreneur is a business person who creates content.</b> Not a creator who
+              posts and hopes someone notices.
+            </p>
+            <p>
+              That means every post leads somewhere: to a price, a booking and a payment. And the people who follow you
+              are yours — their numbers and emails — not the app's.
+            </p>
+            <p>
+              Here's what you do: find what you already have, say who you help, post with a purpose, build the path from a
+              post to a booking, own your people, open more than one door to income, and price your work properly.{" "}
+              <b className="font-bold">That's the 7 stages.</b>
+            </p>
+          </div>
+          <div className="mt-8 grid grid-cols-3 gap-2 text-center">
+            {[["You start", "A creator who posts and hopes"], ["You go through", "7 stages · 13 lessons · 7 days to act"], ["You become", "A contentpreneur — priced, booked, owned"]].map(([h, b], i) => (
+              <div key={h} className={`rr-card px-2 py-4 ${i === 2 ? "border-[#D4A82F]" : ""}`}>
+                <p className="text-[11px] font-bold uppercase tracking-wider text-gold">{h}</p>
+                <p className="mt-1 text-sm sm:text-base font-semibold">{b}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-4 text-center text-2xl font-extrabold text-gold">Create. Own. Get paid.</p>
+          <div className="mt-8 overflow-hidden rounded-2xl border border-white/15">
+            <div className="grid grid-cols-2 bg-white/5 text-center text-sm font-bold uppercase tracking-wider">
+              <p className="p-3 text-red-300">The creator</p><p className="p-3 text-gold">The contentpreneur</p>
+            </div>
+            {[
+              ["Posts everything, waits for brands to notice", "One line in the bio — the right brands know what you're for"],
+              ["Prices by follower count and feelings", "Prices from a formula, and can defend every rand"],
+              ["Says yes to the first offer, then waits to be paid", "Gets a deposit before posting"],
+              ["Lets brands use the video in their adverts for free", "Charges more when the brand uses it to sell"],
+              ["Followers on an app that can switch them off", "Numbers and emails nobody can take"],
+              ["One kind of income — usually deals", "Five doors: products, ads and affiliates, information, deals, services"],
+            ].map(([a, b]) => (
+              <div key={a} className="grid grid-cols-2 border-t border-white/10 text-sm sm:text-base">
+                <p className="p-3 font-light text-white/70">{a}</p><p className="p-3 font-semibold">{b}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── WHAT YOU'LL GAIN — the transformation's outputs, one per stage (Tool 10, Tool 19) ── */}
       <section className="bg-black py-14 sm:py-20">
         <div className="mx-auto max-w-2xl px-5">
           <h2 className="text-3xl sm:text-4xl font-medium">
-            What You'll <span className="gold-u">Gain Immediately:</span>
+            What You'll <span className="gold-u">Walk Away With:</span>
           </h2>
           <ul className="mt-6 space-y-4 text-base sm:text-lg font-light">
             {[
-              "A price you can say out loud — from a formula, not your follower count.",
-              "The reply that stops your number becoming the brand's ceiling.",
-              "A deposit before you post, and the exact WhatsApp message that asks for it.",
-              "What to charge when a brand puts your video in its own adverts.",
-              "Your next 7 days, planned — the first step no matter where you're starting.",
+              "Clarity on what you already have — your strengths, your zero, and what to fix first.",
+              "One line for your bio that tells the right brands and clients exactly what you're for.",
+              "Content with a purpose: one paid job turned into seven posts.",
+              "A path from a post to a booking, on the WhatsApp you already have.",
+              "People you own — numbers and emails — so one switched-off account can't end you.",
+              "Five doors to income, and which one to open first.",
+              "A price from a formula, a deposit before you post, and the exact message to send.",
             ].map((t) => (
               <li key={t} className="flex gap-3"><Check className="mt-1 h-5 w-5 flex-shrink-0 text-white" strokeWidth={3} />{t}</li>
             ))}
@@ -329,7 +386,7 @@ function PaidProperly() {
           <div className="mt-10 text-center">
             <p className="text-xl sm:text-2xl font-semibold">You want to be seen. Understood. Helped. <span className="text-gold">It's not too late.</span></p>
             <p className="mt-2 font-light text-white/85">Start with your phone. Start with your next deal.</p>
-            <div className="mt-6"><GoldButton to={CHECKOUT} label={`Start Today — ${price}`} sub="Instant access, on any phone" /></div>
+            <div className="mt-6"><GoldButton to={CHECKOUT} label={`Start My Transformation — ${price}`} sub="Instant access, on any phone" /></div>
           </div>
         </div>
       </section>
@@ -340,11 +397,11 @@ function PaidProperly() {
           <img src={`${P}/speaking.jpg`} alt="Ndivhuwo teaching with a microphone" width={900} height={1350} loading="lazy"
             className="mx-auto w-full max-w-sm rounded-xl object-cover aspect-[4/5]" />
           <h2 className="mt-8 text-center text-2xl sm:text-3xl font-semibold leading-tight">
-            Everything You Need To <span className="text-gold-dark">Get Paid Properly…</span>
+            Everything You Need To <span className="text-gold-dark">Become A Contentpreneur…</span>
           </h2>
           <p className="mt-2 text-center text-lg font-semibold">…Even If Nobody Ever Taught You</p>
           <p className="mt-3 text-center text-neutral-700">
-            Here's the formula from lesson 11 — free, right now. Take your last job and run it through four parts.
+            Here's a taste of stage 7, pricing — free, right now. Take your last job and run it through four parts.
           </p>
           <div className="mt-8 space-y-5">
             {[
@@ -369,7 +426,7 @@ function PaidProperly() {
               className="mt-4 inline-flex items-center gap-2 rounded-md border-2 border-neutral-900 px-5 py-3 font-bold text-neutral-900">
               <Calculator className="h-5 w-5" /> Do it in the free calculator
             </a>
-            <div className="mt-6"><GoldButton to={CHECKOUT} label={`Yes! Get The Full System — ${price}`} sub="How to say the number, the deposit rule and the message" /></div>
+            <div className="mt-6"><GoldButton to={CHECKOUT} label={`Yes! Start My Transformation — ${price}`} sub="All 7 stages, not just the price" /></div>
           </div>
         </div>
       </section>
@@ -378,7 +435,7 @@ function PaidProperly() {
       <section className="rr-dark py-14 sm:py-20">
         <div className="mx-auto max-w-3xl px-4">
           <h2 className="text-center text-3xl sm:text-4xl font-medium leading-tight">
-            Inside <span className="gold-u">The Paid Properly System</span>
+            The 7 Stages From <span className="gold-u">Creator To Contentpreneur</span>
           </h2>
           <p className="mt-3 text-center font-light text-white/85">7 stages from "what are your rates?" to booked and paid upfront · 13 lessons · 1 hour 42</p>
           <div className="mt-8 space-y-3">
@@ -531,7 +588,7 @@ function PaidProperly() {
           </h2>
           <p className="mt-2 text-center text-4xl font-extrabold">{price}</p>
           <p className="text-center text-sm text-neutral-600">Paid once in US dollars by card, through Stripe</p>
-          <div className="mx-auto mt-6 max-w-md"><GoldButton to={CHECKOUT} label="Yes! Get The Paid Properly System" sub="Instant access — start lesson 1 tonight" full /></div>
+          <div className="mx-auto mt-6 max-w-md"><GoldButton to={CHECKOUT} label="Yes! Start My Transformation" sub="Instant access — start lesson 1 tonight" full /></div>
 
           <h3 className="mt-14 text-center text-2xl sm:text-3xl font-semibold">What Each Price <span className="text-gold-dark">Gets You</span></h3>
           <p className="mt-2 text-center text-neutral-700">Start where you are. Every step costs less than the deal it fixes.</p>
@@ -576,7 +633,7 @@ function PaidProperly() {
           <h2 className="text-center text-3xl font-medium">Common Questions <span className="text-gold">Answered</span></h2>
           <div className="mt-8 space-y-4">
             {[
-              ["I've never been paid for my content yet. Is this for me?", "Not yet. This is for creators who already get paid and want to get paid properly. Land your first paid deal or job — even a small one — then come back. Until then, follow @nochill_god for free."],
+              ["I've never been paid for my content. Is this for me?", "Yes — if you're already creating. This is for creators whose content gets attention but not money: views with no pay, freebies instead of fees, or deals priced by guessing. If you haven't started creating yet, start first — follow @nochill_god for free — then come back."],
               ["The lessons use shoots and screenings as examples. Does it work for brand deals?", "Yes. It was recorded with photographers, videographers and creators, so the examples are shoots — but a reel is a job like any other. Your hours, your costs, your skill and how the brand uses the video."],
               ["Is it live or recorded?", "Recorded — a live masterclass cut into 13 lessons, 1 hour 42 minutes. If you want me live, add the 1:1 call after checkout."],
               ["Do I pay in dollars?", "Yes. Prices are in US dollars and you pay in dollars by card, through Stripe — the same price anywhere in Africa. Your bank converts it."],
@@ -596,7 +653,7 @@ function PaidProperly() {
         <div className="mx-auto max-w-2xl px-5">
           <p className="text-lg font-light">You already <b className="font-bold">have</b> what it takes, but the question is…</p>
           <h2 className="mt-2 text-4xl sm:text-5xl font-semibold leading-tight">
-            Are You Ready To <span className="block text-gold">Get Paid Properly?</span>
+            Are You Ready To <span className="block text-gold">Become A Contentpreneur?</span>
           </h2>
           <div className="mt-5 space-y-2 font-light text-white/90">
             <p>What if you could name your price without your voice shaking — and the money landed before you posted?</p>
@@ -606,7 +663,7 @@ function PaidProperly() {
           <p className="mt-4 text-sm font-light text-white/70">
             There's no timer on this page. Your deadline is the next brand that asks for your rate.
           </p>
-          <div className="mt-6"><GoldButton to={CHECKOUT} label="Yes! I'm Ready To Get Paid Properly" sub={`${price} once — and the path to owning what you earn`} /></div>
+          <div className="mt-6"><GoldButton to={CHECKOUT} label="Yes! Make Me A Contentpreneur" sub={`${price} once — and the path to owning what you earn`} /></div>
         </div>
       </section>
 
@@ -623,32 +680,6 @@ function PaidProperly() {
   );
 }
 
-const CSS = `
-.pp-rr { background:#141414; }
-.pp-rr h1, .pp-rr h2, .pp-rr h3 { color: inherit; font-family: inherit; letter-spacing: normal; }
-.pp-rr .rr-dark {
-  background-color:#161616;
-  background-image:
-    radial-gradient(120% 60% at 15% 0%, rgba(255,255,255,0.06), transparent 60%),
-    radial-gradient(100% 50% at 90% 100%, rgba(255,255,255,0.04), transparent 60%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-.pp-rr .text-gold { color:#D4A82F; }
-.pp-rr .text-gold-dark { color:#B8891F; }
-.pp-rr .bg-gold { background:#D4A82F; }
-.pp-rr .border-gold\\/70 { border-color:rgba(212,168,47,.7); }
-.pp-rr .border-gold\\/40 { border-color:rgba(212,168,47,.4); }
-.pp-rr .border-gold\\/30 { border-color:rgba(212,168,47,.3); }
-.pp-rr .gold-u { color:#D4A82F; text-decoration:underline; text-decoration-color:#D4A82F; text-decoration-thickness:3px; text-underline-offset:6px; }
-.pp-rr .gold-u-dark { color:#B8891F; text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:6px; }
-.pp-rr .u-white { text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px; }
-.pp-rr .rr-card {
-  background:#1c1c1c; border:1px solid rgba(212,168,47,.45); border-radius:1rem;
-  box-shadow:0 5px 0 -1px rgba(212,168,47,.35), 0 12px 30px -12px rgba(0,0,0,.8);
-}
-.pp-rr .rr-btn { background:#D4A82F; color:#111; border-radius:.4rem; box-shadow:0 8px 24px -8px rgba(212,168,47,.55); transition:transform .15s, filter .15s; }
-.pp-rr .rr-btn:hover { filter:brightness(1.07); transform:translateY(-1px); }
-`;
 
 function GoldButton({ to, label, sub, full = false }: { to: string; label: string; sub?: string; full?: boolean }) {
   return (
