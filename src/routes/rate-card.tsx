@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ADSENSE_SCRIPT } from "@/lib/adsense";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation } from "@tanstack/react-query";
@@ -59,6 +60,7 @@ import {
 
 export const Route = createFileRoute("/rate-card")({
   head: () => ({
+    scripts: [ADSENSE_SCRIPT],
     meta: [
       {
         title:

@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ADSENSE_SCRIPT } from "@/lib/adsense";
 
 import { SiteHeader, SiteFooter } from "@/components/site-header";
 import { BackNav } from "@/components/BackNav";
@@ -8,6 +9,7 @@ import { ToolCanvas, DotGrid, GoldGlow, Eyebrow, Pill } from "@/components/tools
 
 export const Route = createFileRoute("/tools")({
   head: () => ({
+    scripts: [ADSENSE_SCRIPT],
     meta: [
       { title: "Tools for Contentpreneurs | CHKPLT" },
       {

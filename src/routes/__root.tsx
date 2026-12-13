@@ -85,6 +85,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "CHKPLT — Turn What You Know Into Income You Own" },
       { name: "description", content: "CHKPLT is the home for Contentpreneurs: courses, workbooks, community, and tools to turn what you know into income you own." },
       { name: "author", content: "CHKPLT" },
+      // Ownership proof for AdSense only; loads no ads. The ad script itself is tools-only (src/lib/adsense.ts).
+      { name: "google-adsense-account", content: "ca-pub-4757941322425613" },
       { property: "og:title", content: "CHKPLT — Turn What You Know Into Income You Own" },
       { property: "og:description", content: "The home for Contentpreneurs." },
       { property: "og:type", content: "website" },

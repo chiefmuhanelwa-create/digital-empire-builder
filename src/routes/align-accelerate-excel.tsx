@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ADSENSE_SCRIPT } from "@/lib/adsense";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation } from "@tanstack/react-query";
 import { useState, useRef } from "react";
@@ -26,6 +27,7 @@ import { useToolView } from "@/lib/tool-analytics";
 
 export const Route = createFileRoute("/align-accelerate-excel")({
   head: () => ({
+    scripts: [ADSENSE_SCRIPT],
     meta: [
       { title: "Align · Accelerate · Excel — Free Self-Assessment | CHKPLT" },
       {

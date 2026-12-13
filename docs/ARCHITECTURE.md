@@ -275,6 +275,14 @@ counterparts (RPCs: `enqueue_email`, `read_email_batch`, `delete_email`, `move_t
 - **Root shell**: `src/routes/__root.tsx` — wraps every route in
   `QueryClientProvider → AuthProvider → CurrencyProvider → CartProvider`, plus the
   Sonner toaster.
+- **Google AdSense (2026-12-13, founder instruction)**: `src/lib/adsense.ts` exports
+  `ADSENSE_SCRIPT` (publisher `ca-pub-4757941322425613`). It is **not** in the root shell.
+  It loads only through `scripts: [ADSENSE_SCRIPT]` in the `head()` of the `/tools` hub
+  and the free tool pages: `/rate-card`, `/media-kit`, `/sars-calculator`,
+  `/provisional-tax`, `/positioning`, `/hook-generator`, `/align-accelerate-excel`.
+  Never add it to checkout, cart, products, sales pages, `_authenticated/` or premium
+  tools. `public/ads.txt` holds the matching seller line. If AdSense Auto ads is
+  switched on in the AdSense dashboard, the ads still appear only where this script loads.
 - **`src/lib/currency.tsx`**: geo-detects country via `getViewerCountry` server fn
   (`CF-IPCountry` header), OR a manual shopper override (`ZAR`/`USD`, persisted in
   `localStorage["chkplt_currency_override"]`) surfaced via the header's currency

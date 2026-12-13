@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ADSENSE_SCRIPT } from "@/lib/adsense";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { SiteHeader, SiteFooter } from "@/components/site-header";
 import { BackNav } from "@/components/BackNav";
@@ -35,6 +36,7 @@ import {
 
 export const Route = createFileRoute("/provisional-tax")({
   head: () => ({
+    scripts: [ADSENSE_SCRIPT],
     meta: [
       { title: `Free Provisional Tax Calculator for SA Creators (${TAX_YEAR}) | CHKPLT` },
       {

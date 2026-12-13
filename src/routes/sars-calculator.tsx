@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ADSENSE_SCRIPT } from "@/lib/adsense";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Plus, Trash2, PiggyBank } from "lucide-react";
 
@@ -20,6 +21,7 @@ import { useToolView } from "@/lib/tool-analytics";
 
 export const Route = createFileRoute("/sars-calculator")({
   head: () => ({
+    scripts: [ADSENSE_SCRIPT],
     meta: [
       { title: "Free SARS 25% Reserve Calculator — never get caught by tax | CHKPLT" },
       {

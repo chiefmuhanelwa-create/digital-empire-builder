@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ADSENSE_SCRIPT } from "@/lib/adsense";
 import { useState, useRef } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -26,6 +27,7 @@ import { useToolView } from "@/lib/tool-analytics";
 
 export const Route = createFileRoute("/hook-generator")({
   head: () => ({
+    scripts: [ADSENSE_SCRIPT],
     meta: [
       { title: "Free Hook Generator — scroll-stopping hooks (R×A×C×U^B) | CHKPLT" },
       {

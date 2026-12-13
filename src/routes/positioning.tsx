@@ -1,10 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ADSENSE_SCRIPT } from "@/lib/adsense";
 import { useMemo, useState } from "react";
 import { runTests, score, verdictFor, assembleSentence, defendingLine, EMPTY_POSITIONING, type Positioning } from "@/lib/positioning-engine";
 import { Check, AlertTriangle, ArrowRight, Loader2, Mail } from "lucide-react";
 
 export const Route = createFileRoute("/positioning")({
   head: () => ({
+    scripts: [ADSENSE_SCRIPT],
     meta: [
       { title: "The Positioning Test — Contentpreneur Africa" },
       { name: "description", content: "Five tests on the one sentence your whole business inherits. Free, and you get the brief by email." },

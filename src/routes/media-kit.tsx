@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ADSENSE_SCRIPT } from "@/lib/adsense";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation } from "@tanstack/react-query";
 import { useRef, useState } from "react";
@@ -29,6 +30,7 @@ import { useToolView, useToolStart, trackToolEvent } from "@/lib/tool-analytics"
 
 export const Route = createFileRoute("/media-kit")({
   head: () => ({
+    scripts: [ADSENSE_SCRIPT],
     meta: [
       { title: "Free Media Kit Builder — a brand-ready one-pager in minutes | CHKPLT" },
       {
