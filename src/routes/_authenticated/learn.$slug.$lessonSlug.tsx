@@ -7,6 +7,12 @@ import { Button } from "@/components/ui/button";
 import { Lock, Check } from "lucide-react";
 import { memberProductUrl } from "@/lib/domains";
 
+// Tools a course unlocks, shown under every lesson's video so buyers can find them.
+// The rate card joined The Paid Properly System on 2026-12-14.
+const COURSE_TOOLS: Record<string, Array<{ label: string; href: string }>> = {
+  "paid-properly": [{ label: "Open your rate card", href: "/apps/rate-card" }],
+};
+
 export const Route = createFileRoute("/_authenticated/learn/$slug/$lessonSlug")({
   head: ({ params }) => ({
     meta: [{ title: `${params.lessonSlug} — Contentpreneur Africa` }],
@@ -111,6 +117,19 @@ function LessonPage() {
                   allowFullScreen
                   title={data.lesson.title}
                 />
+              </div>
+            )}
+
+            {COURSE_TOOLS[slug] && (
+              <div className="mt-8 border border-banana/40 bg-banana/5 p-5">
+                <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-banana">Your tools · included in this course</p>
+                <div className="mt-3 flex flex-wrap gap-3">
+                  {COURSE_TOOLS[slug].map((t) => (
+                    <Button key={t.href} asChild className="bg-banana text-banana-foreground hover:bg-banana/90">
+                      <a href={t.href}>{t.label} →</a>
+                    </Button>
+                  ))}
+                </div>
               </div>
             )}
 

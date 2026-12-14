@@ -58,3 +58,35 @@ export function useKitAccess() {
     loading: (isAdminQ.isLoading || purchasesQ.isLoading) && !!user?.id,
   };
 }
+
+// The rate card is part of The Paid Properly System ($97) since 2026-12-14. Anyone who
+// already owns the wider tool set (kit, Accelerator) keeps it — a higher tier never gets
+// less. Deliberately NOT added to TOOL_ACCESS_SLUGS: that would hand every kit tool to a
+// $97 buyer.
+export const RATE_CARD_ACCESS_SLUGS = ["paid-properly", ...TOOL_ACCESS_SLUGS];
+
+/** Access to the rate card: owns one of RATE_CARD_ACCESS_SLUGS, or is an admin. */
+export function useRateCardAccess() {
+  const { user } = useAuth();
+  const purchasesFn = useServerFn(myPurchases);
+  const isAdminQ = useQuery({
+    queryKey: ["is-admin", user?.id],
+    enabled: !!user?.id,
+    staleTime: 5 * 60 * 1000,
+    queryFn: async () => {
+      const { data } = await supabase.rpc("has_role", { _user_id: user!.id, _role: "admin" });
+      return !!data;
+    },
+  });
+  const purchasesQ = useQuery({
+    queryKey: ["my-purchases"],
+    enabled: !!user?.id,
+    queryFn: () => purchasesFn(),
+  });
+  const grants = (purchasesQ.data?.grants ?? []) as Array<{ product: { slug: string } | null }>;
+  const owns = grants.some((g) => g.product && RATE_CARD_ACCESS_SLUGS.includes(g.product.slug));
+  return {
+    access: owns || isAdminQ.data === true,
+    loading: (isAdminQ.isLoading || purchasesQ.isLoading) && !!user?.id,
+  };
+}

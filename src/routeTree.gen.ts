@@ -79,6 +79,7 @@ import { Route as AuthenticatedAppsScriptStudioRouteImport } from './routes/_aut
 import { Route as AuthenticatedAppsSaleScriptsRouteImport } from './routes/_authenticated/apps.sale-scripts'
 import { Route as AuthenticatedAppsRightSideDiagnosticRouteImport } from './routes/_authenticated/apps.right-side-diagnostic'
 import { Route as AuthenticatedAppsReturnRouteImport } from './routes/_authenticated/apps.return'
+import { Route as AuthenticatedAppsRateCardRouteImport } from './routes/_authenticated/apps.rate-card'
 import { Route as AuthenticatedAppsProofLedgerRouteImport } from './routes/_authenticated/apps.proof-ledger'
 import { Route as AuthenticatedAppsPriceDecisionRouteImport } from './routes/_authenticated/apps.price-decision'
 import { Route as AuthenticatedAppsPaidsAuditorRouteImport } from './routes/_authenticated/apps.paids-auditor'
@@ -488,6 +489,12 @@ const AuthenticatedAppsReturnRoute = AuthenticatedAppsReturnRouteImport.update({
   path: '/apps/return',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedAppsRateCardRoute =
+  AuthenticatedAppsRateCardRouteImport.update({
+    id: '/apps/rate-card',
+    path: '/apps/rate-card',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 const AuthenticatedAppsProofLedgerRoute =
   AuthenticatedAppsProofLedgerRouteImport.update({
     id: '/apps/proof-ledger',
@@ -809,6 +816,7 @@ export interface FileRoutesByFullPath {
   '/apps/paids-auditor': typeof AuthenticatedAppsPaidsAuditorRoute
   '/apps/price-decision': typeof AuthenticatedAppsPriceDecisionRoute
   '/apps/proof-ledger': typeof AuthenticatedAppsProofLedgerRoute
+  '/apps/rate-card': typeof AuthenticatedAppsRateCardRoute
   '/apps/return': typeof AuthenticatedAppsReturnRoute
   '/apps/right-side-diagnostic': typeof AuthenticatedAppsRightSideDiagnosticRoute
   '/apps/sale-scripts': typeof AuthenticatedAppsSaleScriptsRoute
@@ -919,6 +927,7 @@ export interface FileRoutesByTo {
   '/apps/paids-auditor': typeof AuthenticatedAppsPaidsAuditorRoute
   '/apps/price-decision': typeof AuthenticatedAppsPriceDecisionRoute
   '/apps/proof-ledger': typeof AuthenticatedAppsProofLedgerRoute
+  '/apps/rate-card': typeof AuthenticatedAppsRateCardRoute
   '/apps/return': typeof AuthenticatedAppsReturnRoute
   '/apps/right-side-diagnostic': typeof AuthenticatedAppsRightSideDiagnosticRoute
   '/apps/sale-scripts': typeof AuthenticatedAppsSaleScriptsRoute
@@ -1033,6 +1042,7 @@ export interface FileRoutesById {
   '/_authenticated/apps/paids-auditor': typeof AuthenticatedAppsPaidsAuditorRoute
   '/_authenticated/apps/price-decision': typeof AuthenticatedAppsPriceDecisionRoute
   '/_authenticated/apps/proof-ledger': typeof AuthenticatedAppsProofLedgerRoute
+  '/_authenticated/apps/rate-card': typeof AuthenticatedAppsRateCardRoute
   '/_authenticated/apps/return': typeof AuthenticatedAppsReturnRoute
   '/_authenticated/apps/right-side-diagnostic': typeof AuthenticatedAppsRightSideDiagnosticRoute
   '/_authenticated/apps/sale-scripts': typeof AuthenticatedAppsSaleScriptsRoute
@@ -1148,6 +1158,7 @@ export interface FileRouteTypes {
     | '/apps/paids-auditor'
     | '/apps/price-decision'
     | '/apps/proof-ledger'
+    | '/apps/rate-card'
     | '/apps/return'
     | '/apps/right-side-diagnostic'
     | '/apps/sale-scripts'
@@ -1258,6 +1269,7 @@ export interface FileRouteTypes {
     | '/apps/paids-auditor'
     | '/apps/price-decision'
     | '/apps/proof-ledger'
+    | '/apps/rate-card'
     | '/apps/return'
     | '/apps/right-side-diagnostic'
     | '/apps/sale-scripts'
@@ -1371,6 +1383,7 @@ export interface FileRouteTypes {
     | '/_authenticated/apps/paids-auditor'
     | '/_authenticated/apps/price-decision'
     | '/_authenticated/apps/proof-ledger'
+    | '/_authenticated/apps/rate-card'
     | '/_authenticated/apps/return'
     | '/_authenticated/apps/right-side-diagnostic'
     | '/_authenticated/apps/sale-scripts'
@@ -1954,6 +1967,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppsReturnRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/apps/rate-card': {
+      id: '/_authenticated/apps/rate-card'
+      path: '/apps/rate-card'
+      fullPath: '/apps/rate-card'
+      preLoaderRoute: typeof AuthenticatedAppsRateCardRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/apps/proof-ledger': {
       id: '/_authenticated/apps/proof-ledger'
       path: '/apps/proof-ledger'
@@ -2372,6 +2392,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedAppsPaidsAuditorRoute: typeof AuthenticatedAppsPaidsAuditorRoute
   AuthenticatedAppsPriceDecisionRoute: typeof AuthenticatedAppsPriceDecisionRoute
   AuthenticatedAppsProofLedgerRoute: typeof AuthenticatedAppsProofLedgerRoute
+  AuthenticatedAppsRateCardRoute: typeof AuthenticatedAppsRateCardRoute
   AuthenticatedAppsReturnRoute: typeof AuthenticatedAppsReturnRoute
   AuthenticatedAppsRightSideDiagnosticRoute: typeof AuthenticatedAppsRightSideDiagnosticRoute
   AuthenticatedAppsSaleScriptsRoute: typeof AuthenticatedAppsSaleScriptsRoute
@@ -2421,6 +2442,7 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedAppsPaidsAuditorRoute: AuthenticatedAppsPaidsAuditorRoute,
   AuthenticatedAppsPriceDecisionRoute: AuthenticatedAppsPriceDecisionRoute,
   AuthenticatedAppsProofLedgerRoute: AuthenticatedAppsProofLedgerRoute,
+  AuthenticatedAppsRateCardRoute: AuthenticatedAppsRateCardRoute,
   AuthenticatedAppsReturnRoute: AuthenticatedAppsReturnRoute,
   AuthenticatedAppsRightSideDiagnosticRoute:
     AuthenticatedAppsRightSideDiagnosticRoute,

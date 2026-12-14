@@ -309,6 +309,7 @@ function PaidProperly() {
               "People you own — numbers and emails — so one switched-off account can't end you.",
               "Five doors to income, and which one to open first.",
               "A price from a formula, a deposit before you post, and the exact message to send.",
+              "The rate card calculator: your rate from your own numbers, packages, and a PDF to send brands.",
             ].map((t) => (
               <li key={t} className="flex gap-3"><Check className="mt-1 h-5 w-5 flex-shrink-0 text-white" strokeWidth={3} />{t}</li>
             ))}
@@ -571,7 +572,7 @@ function PaidProperly() {
           <h2 className="text-center text-2xl sm:text-3xl font-bold">More Details On The Paid Properly System:</h2>
           <div className="mt-6 space-y-4">
             <div className="rr-card p-6">
-              <Dots items={["13 video lessons, 1 hour 42 — watch on any phone", "Lifetime access to the course", "Includes the Paid Properly Workbook — 21 fill-in pages"]} />
+              <Dots items={["13 video lessons, 1 hour 42 — watch on any phone", "Lifetime access to the course", "Includes the Paid Properly Workbook — 21 fill-in pages", "Includes the rate card calculator — a PDF you can send brands"]} />
             </div>
             <div className="rr-card p-6">
               <Dots items={[`One-time payment of ${price || "…"}`, "No recurring charges", "Do-the-work refund"]} />
@@ -594,11 +595,11 @@ function PaidProperly() {
           <p className="mt-2 text-center text-neutral-700">Start where you are. Every step costs less than the deal it fixes.</p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <Rung step="Free" price="Free" title="Find your number"
-              gets={["The rate card calculator", "The SARS reserve calculator", "Lesson 1 of the course"]}
+              gets={["The Price It calculator", "The SARS reserve calculator", "Lesson 1 of the course"]}
               why="Know what to charge before you spend a rand."
-              cta={{ href: "https://chkplt.com/rate-card", label: "Open the calculator" }} />
+              cta={{ href: "https://chkplt.com/price-it", label: "Open the calculator" }} />
             <Rung step="Start here" price={price} title="The Paid Properly System" featured
-              gets={["13 lessons, 1 hour 42 — yours to keep", "The pricing formula", "The deposit message to send", "Your next 7 days, planned"]}
+              gets={["13 lessons, 1 hour 42 — yours to keep", "The rate card calculator — your rate, packages and a PDF for brands", "The pricing formula", "The deposit message to send", "Your next 7 days, planned"]}
               extra={rungPrice(CALL) ? `Add a 1:1 call with me after checkout: ${rungPrice(CALL)}` : undefined}
               why="My first deal paid R350. The second paid R750, the same month. I wasn't worth more. I guessed higher."
               cta={{ to: CHECKOUT, label: `Get it — ${price}` }} />

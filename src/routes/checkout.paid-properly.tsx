@@ -196,7 +196,7 @@ function PaidProperlyCheckout() {
               <div className="flex justify-between gap-4 font-semibold">
                 <span>The Paid Properly System — 13 lessons, all 7 stages</span><span>{label(MAIN, "")}</span>
               </div>
-              <p className="mt-1 text-neutral-600">Includes the Paid Properly Workbook · lifetime access</p>
+              <p className="mt-1 text-neutral-600">Includes the rate card calculator, the Paid Properly Workbook · lifetime access</p>
             </div>
 
             {/* Order bumps — the classic dashed box (Tool 18 · Magnify) */}

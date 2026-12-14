@@ -1895,3 +1895,14 @@ argument for `nochill-claim-check` existing.
   existing build with only `/_next/*`. Upgrade that site before it is needed again.
 - **Live check:** 28/28 (redirects, $24 price, banned-figure scan, bumps, member-area login wall, and a
   real hand-off to Stripe Checkout at $24.00). Not tested: a completed payment — needs a real card.
+
+## 2026-12-14 — The rate card moved inside the $97
+
+- Founder chose a full lock over a free teaser, knowing chkplt.com/rate-card is the RATE
+  keyword's ManyChat destination and the only path that ever converted. That URL now shows a
+  locked page selling the system; the tool lives at contentpreneur.africa/apps/rate-card.
+- Separate gate `useRateCardAccess` (paid-properly + kit + Accelerator + admin). Adding
+  paid-properly to TOOL_ACCESS_SLUGS would have handed every kit tool to a $97 buyer.
+- The tool is client-side: the gate hides the UI, it does not protect the engine's maths.
+  /api/public/rate-card (the PDF email) stays open — it needs the inputs the UI collects.
+- Not tested: a signed-in buyer opening the tool. Needs a real purchase or an admin login.
