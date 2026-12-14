@@ -458,7 +458,7 @@ function PaidProperly() {
           {[
             ["I only have a few hundred followers…", "Followers are not the price. The formula works on your hours, your costs, your skill and how the client uses the work — not your follower count. A creator with 1,200 followers that people remember beats one with 50,000 that nobody can describe — lesson 6 shows you why."],
             ["I've been scammed before…", "Check me before you pay me. NOCHILL PTY LTD, registration 2016/507839/07. The Sunday Times and News24. Try the formula free on this page first. And the do-the-work refund stands."],
-            ["I can't afford another course right now…", "My first deal paid R350. I know that feeling. But you're already paying — every deal you price by guessing. One job priced with the formula covers this."],
+            ["I can't afford another course right now…", "My first deal paid R350. I know that feeling. But you're already paying — every deal you price by guessing. The worked example on this page prices one ordinary job at R3,750. One job priced properly covers this."],
             ["I've bought courses before and nothing changed…", "Then don't buy a course. Buy a number. You finish with a price you can say out loud, a deposit message saved on your phone, and one real client you've sent it to."],
           ].map(([q, a]) => (
             <div key={q}>

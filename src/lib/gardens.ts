@@ -90,10 +90,10 @@ export const USD_DISPLAY: Record<string, number> = {
   // creators who are already earning, shown in USD because it serves Africa, not only SA.
   // Paystack charges the ZAR in migration 20261207120000 (inside the ruled R15 bands and
   // 🔒 R9,000); the USD here is that ÷ 16.31, rounded. Deploy both together.
-  "paid-properly": 2400,                  // R399 entry course
-  "paid-properly-1on1": 3100,             // R499 one-click 1:1 call after checkout
-  "paid-properly-group": 9200,            // R1,500 4-week group, includes the course
-  "contentpreneur-ebook": 1200,           // $12 order bump — the book as a PDF (R199 on Paystack)
+  "paid-properly": 9700,                  // $97 entry course (R1,750) — founder 2026-12-14
+  "paid-properly-1on1": 14700,            // $147 one-click 1:1 call after checkout (R2,650)
+  "paid-properly-group": 29700,           // $297 4-week group, includes the course (R5,350)
+  "contentpreneur-ebook": 2700,           // $27 order bump — the book as a PDF (R490)
   "contentpreneur-done-with-you": 199700, // $1,997 top tier, application only (R32,571.07)
   "creator-swipe-vault": 1700,            // $17 order bump (charged R274.28 — verified live 2026-08-25)
   "asset-accelerator": 19700,             // $197 1-click upsell (charged R3,178.46 — verified live 2026-08-25)
@@ -144,8 +144,8 @@ export const USD_DISPLAY: Record<string, number> = {
   "whatsapp-scripts": 1200,
   "creator-loa": 1200,
   "imposter-syndrome-fix": 1200,           // $12 (R199)
-  "first-brand-deal-script": 1200,         // $12 (R199.99) — was $9/R149; ZAR moved, USD had not. Realigned 2026-08-19
-  "sars-creator-income": 2400,             // $24 (R399.99) — was $9/R149; international buyers were paying 62% under. Realigned 2026-08-19
+  "first-brand-deal-script": 1900,         // $19 (R345) — raised 2026-12-14 by founder; supersedes the 2026-08-13 R200 ruling
+  "sars-creator-income": 3700,             // $37 (R670) — raised 2026-12-14 by founder
   "content-creator-starter-system": 1800,  // $18 (R299)
 
   // Added 2026-08-19 on founder ruling "start from 12 usd for all at 200 — then
